@@ -1,0 +1,35 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* Custom responsive utilities */
+.text-wrap-mobile {
+    white-space: normal !important;
+}
+
+.touch-action {
+    touch-action: manipulation;
+}
+
+/* Scrollbar styling for mobile */
+@media (max-width: 768px) {
+    ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 2px;
+    }
+}
+
+/* Better touch targets */
+@media (max-width: 768px) {
+    .btn, .nav-link {
+        min-height: 44px;
+    }
+    .feature-card, .card-custom {
+        padding: 1rem !important;
+    }
+}
