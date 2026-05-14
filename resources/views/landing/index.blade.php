@@ -16,9 +16,13 @@
                 <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
                 <li class="nav-item"><a class="nav-link" href="#howitworks">How It Works</a></li>
                 <li class="nav-item"><a class="nav-link" href="#security">Security</a></li>
-                <li class="nav-item">
-                    <a class="btn-nav" href="{{ route('login') }}">Patient Portal →</a>
-                </li>
+<li class="nav-item">
+                        @auth
+                            <a class="btn-nav" href="{{ route('dashboard') }}">Dashboard →</a>
+                        @else
+                            <a class="btn-nav" href="{{ route('login') }}">Patient Portal →</a>
+                        @endauth
+                    </li>
             </ul>
         </div>
     </div>
@@ -38,7 +42,11 @@
                     <div class="stat"><div class="stat-number">65%</div><div>Less waiting time</div></div>
                 </div>
                 <div class="cta-buttons">
-                    <a href="{{ route('register') }}" class="btn-primary-custom"><i class="fas fa-arrow-right"></i> Start Pre-Registration</a>
+                    @auth
+                        <a href="{{ route('dashboard') }}" class="btn-primary-custom"><i class="fas fa-arrow-right"></i> Go to Dashboard</a>
+                    @else
+                        <a href="{{ route('register') }}" class="btn-primary-custom"><i class="fas fa-arrow-right"></i> Start Pre-Registration</a>
+                    @endauth
                     <a href="#features" class="btn-outline-custom"><i class="fas fa-play-circle"></i> See How It Works</a>
                 </div>
             </div>
@@ -164,9 +172,15 @@
 <div class="text-center py-5" id="portalRedirect">
     <div class="container">
         <h2 class="mb-3">Ready for a seamless experience?</h2>
-        <a href="{{ route('register') }}" class="btn-primary-custom" style="font-size: 1.2rem; padding: 1rem 2.5rem;">
-            <i class="fas fa-arrow-circle-right"></i> Launch Patient Portal →
-        </a>
+        @auth
+            <a href="{{ route('dashboard') }}" class="btn-primary-custom" style="font-size: 1.2rem; padding: 1rem 2.5rem;">
+                <i class="fas fa-arrow-circle-right"></i> Launch Patient Portal →
+            </a>
+        @else
+            <a href="{{ route('register') }}" class="btn-primary-custom" style="font-size: 1.2rem; padding: 1rem 2.5rem;">
+                <i class="fas fa-arrow-circle-right"></i> Launch Patient Portal →
+            </a>
+        @endauth
         <p class="mt-3 text-muted">Access pre-registration, medical records, appointments & educational content</p>
     </div>
 </div>

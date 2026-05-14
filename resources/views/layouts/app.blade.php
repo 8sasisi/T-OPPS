@@ -312,7 +312,7 @@
             </button>
 
             <!-- Brand -->
-            <a class="navbar-brand navbar-brand-custom" href="{{ route('patient.dashboard') }}">
+            <a class="navbar-brand navbar-brand-custom" href="{{ route('dashboard') }}">
                 <i class="fas fa-hospital-user"></i> T-OPPS
             </a>
 
@@ -353,87 +353,18 @@
             <nav class="col-md-3 col-lg-2 d-md-block sidebar">
                 <div class="position-sticky pt-3">
                     <ul class="nav flex-column">
-                        @role('admin')
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" 
-                                   href="{{ route('admin.dashboard') }}">
-                                    <i class="fas fa-tachometer-alt"></i> Dashboard
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">
-                                    <i class="fas fa-users"></i> Manage Users
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">
-                                    <i class="fas fa-building"></i> Facilities
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">
-                                    <i class="fas fa-chart-line"></i> Reports
-                                </a>
-                            </li>
-                        @endrole
-
-                        @role('staff')
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('staff.dashboard') ? 'active' : '' }}" 
-                                   href="{{ route('staff.dashboard') }}">
-                                    <i class="fas fa-tachometer-alt"></i> Dashboard
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">
-                                    <i class="fas fa-calendar-check"></i> Appointments
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">
-                                    <i class="fas fa-users"></i> Patients
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">
-                                    <i class="fas fa-file-medical"></i> Medical Records
-                                </a>
-                            </li>
-                        @endrole
-
-                        @role('patient')
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('patient.dashboard') ? 'active' : '' }}" 
-                                   href="{{ route('patient.dashboard') }}">
-                                    <i class="fas fa-tachometer-alt"></i> Dashboard
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">
-                                    <i class="fas fa-calendar-plus"></i> Book Appointment
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">
-                                    <i class="fas fa-calendar-alt"></i> My Appointments
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">
-                                    <i class="fas fa-file-medical"></i> Medical Records
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">
-                                    <i class="fas fa-syringe"></i> Vaccination History
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">
-                                    <i class="fas fa-chalkboard-user"></i> Health Education
-                                </a>
-                            </li>
-                        @endrole
+                        @auth
+                            @php
+                                $role = auth()->user()->role;
+                            @endphp
+                            @if($role === 'admin')
+                                @include('partials.admin-sidebar')
+                            @elseif($role === 'staff')
+                                @include('partials.staff-sidebar')
+                            @elseif($role === 'patient')
+                                @include('partials.patient-sidebar')
+                            @endif
+                        @endauth
 
                         <li class="nav-item mt-3">
                             <a class="nav-link text-muted" href="{{ route('profile.edit') }}">

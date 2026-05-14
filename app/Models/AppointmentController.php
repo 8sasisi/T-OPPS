@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Http\Controllers\Patient;
+
+use App\Http\Controllers\Controller;
+use App\Models\Appointment;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
+
+class AppointmentController extends Controller
+{
+    /**
+     * Show the form for booking a new appointment.
+     */
+    public function create(): View
+    {
+        // Bookable services as defined in md.md Objective #3
+        $services = [
+            'Consultation Services',
+            'Specialist Clinics',
+            'Diagnostic and Imaging Services',
+            'Chronic Disease Management Clinics',
+            'Maternal and Child Health Services',
+            'Procedural and Pre-Surgical Services',
+            'Referral Coordination Services',
+        ];
+
+        return view('patient.appointments.create', compact('services'));
+    }
+
+    /**
+     * Store a newly created appointment in storage.
+     */
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'service_type' => ['required', 'string'],
+            'preferred_date' => ['required', 'date', 'after:today'],
+            'preferred_time' => ['required', 'string'],
+            'reason' => ['nullable', 'string', 'max:1000'],
+            'facility_id' => ['nullable', 'string'],
+        ]);
+
+        // Enforce exclusion of basic screening from booking as per md.md
+        $excludedKeywords = ['screening', 'routine measurement', 'basic checkup'];
+        foreach ($excludedKeywords as $keyword) {
+            if (stripos($validated['service_type'], $keyword) !== false) {
+                return back()->withErrors([
+                    'service_type' => 'Basic screening and routine measurements are available as walk-in services and cannot be booked online.'
+                ])->withInput();
+            }
+        }
+
+        $appointment = new Appointment($validated);
+        $appointment->user_id = Auth::id();
+        $appointment->status = 'pending';
+        
+        // Automated scheduling placeholder: Generating unique queue number
+        $appointment->queue_number = 'Q-' . strtoupper(substr(uniqid(), -5));
+        
+        $appointment->save();
+
+        return redirect()->route('patient.dashboard')
+            ->with('success', 'Appointment request submitted! Queue Number: ' . $appointment->queue_number);
+    }
+
+    /**
+     * Display the list of patient appointments.
+     */
+    public function index(): View
+    {
+        $appointments = Auth::user()->appointments()
+            ->orderBy('preferred_date', 'asc')->get();
+        return view('patient.appointments.index', compact('appointments'));
+    }
+
+    /**
+     * Remove the specified appointment from storage.
+     */
+    public function destroy(Appointment $appointment): RedirectResponse
+    {
+        // Ensure the appointment belongs to the authenticated user
+        if ($appointment->user_id !== Auth::id()) {
+            return redirect()->route('patient.dashboard')
+                ->with('error', 'Unauthorized action.');
+        }
+
+        $appointment->delete();
+
+        return redirect()->route('patient.appointments.index')
+            ->with('success', 'Appointment cancelled successfully.');
+    }
+}

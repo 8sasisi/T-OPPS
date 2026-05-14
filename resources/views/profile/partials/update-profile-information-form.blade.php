@@ -47,6 +47,61 @@
             @endif
         </div>
 
+        @if($user->patient)
+        <div class="pt-4 border-t border-gray-200">
+            <h3 class="text-md font-medium text-gray-900 mb-3">{{ __('Patient Information') }}</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <x-input-label for="phone" :value="__('Phone Number')" />
+                    <x-text-input id="phone" name="phone" type="tel" class="mt-1 block w-full" :value="old('phone', $user->phone)" autocomplete="tel" />
+                    <x-input-error class="mt-2" :messages="$errors->get('phone')" />
+                </div>
+
+                <div>
+                    <x-input-label for="date_of_birth" :value="__('Date of Birth')" />
+                    <x-text-input id="date_of_birth" name="date_of_birth" type="date" class="mt-1 block w-full" :value="old('date_of_birth', $user->patient->date_of_birth?->format('Y-m-d'))" />
+                    <x-input-error class="mt-2" :messages="$errors->get('date_of_birth')" />
+                </div>
+
+                <div>
+                    <x-input-label for="gender" :value="__('Gender')" />
+                    <select id="gender" name="gender" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        <option value="">{{ __('Select Gender') }}</option>
+                        <option value="male" {{ old('gender', $user->patient->gender) == 'male' ? 'selected' : '' }}>{{ __('Male') }}</option>
+                        <option value="female" {{ old('gender', $user->patient->gender) == 'female' ? 'selected' : '' }}>{{ __('Female') }}</option>
+                        <option value="other" {{ old('gender', $user->patient->gender) == 'other' ? 'selected' : '' }}>{{ __('Other') }}</option>
+                    </select>
+                    <x-input-error class="mt-2" :messages="$errors->get('gender')" />
+                </div>
+
+                <div>
+                    <x-input-label for="region" :value="__('Region')" />
+                    <x-text-input id="region" name="region" type="text" class="mt-1 block w-full" :value="old('region', $user->patient->region)" />
+                    <x-input-error class="mt-2" :messages="$errors->get('region')" />
+                </div>
+
+                <div>
+                    <x-input-label for="district" :value="__('District')" />
+                    <x-text-input id="district" name="district" type="text" class="mt-1 block w-full" :value="old('district', $user->patient->district)" />
+                    <x-input-error class="mt-2" :messages="$errors->get('district')" />
+                </div>
+
+                <div>
+                    <x-input-label for="next_of_kin_name" :value="__('Next of Kin Name')" />
+                    <x-text-input id="next_of_kin_name" name="next_of_kin_name" type="text" class="mt-1 block w-full" :value="old('next_of_kin_name', $user->patient->next_of_kin_name)" />
+                    <x-input-error class="mt-2" :messages="$errors->get('next_of_kin_name')" />
+                </div>
+
+                <div>
+                    <x-input-label for="next_of_kin_phone" :value="__('Next of Kin Phone')" />
+                    <x-text-input id="next_of_kin_phone" name="next_of_kin_phone" type="tel" class="mt-1 block w-full" :value="old('next_of_kin_phone', $user->patient->next_of_kin_phone)" />
+                    <x-input-error class="mt-2" :messages="$errors->get('next_of_kin_phone')" />
+                </div>
+            </div>
+        </div>
+        @endif
+
         <div class="flex items-center gap-4">
             <x-primary-button>{{ __('Save') }}</x-primary-button>
 

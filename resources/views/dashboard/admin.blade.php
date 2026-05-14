@@ -1,3 +1,7 @@
+@extends('layouts.app')
+
+@section('title', 'Admin Dashboard')
+
 @section('content')
 <div class="container-fluid px-4 py-3">
     <h1 class="h4 h-md-3 mb-4">Admin Dashboard</h1>

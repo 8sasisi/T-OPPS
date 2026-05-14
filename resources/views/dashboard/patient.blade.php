@@ -48,9 +48,9 @@
                     Quick Actions
                 </h5>
                 <div class="d-grid gap-2 d-md-block">
-                    <button class="btn btn-primary btn-lg rounded-pill w-100 w-md-auto mb-2 mb-md-0 me-md-2">
-                        <i class="fas fa-calendar-plus me-2"></i>Book Appointment
-                    </button>
+                    <a href="{{ route('patient.appointments.create') }}" class="btn btn-primary btn-lg rounded-pill w-100 w-md-auto mb-2 mb-md-0 me-md-2">
+                         <i class="fas fa-calendar-plus me-2"></i>Book Appointment
+                     </a>
                     <button class="btn btn-outline-primary rounded-pill w-100 w-md-auto mb-2 mb-md-0 me-md-2">
                         <i class="fas fa-edit me-2"></i>Pre-Registration
                     </button>

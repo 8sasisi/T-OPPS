@@ -5,43 +5,107 @@
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <!-- Email or Phone -->
+        <div class="form-group">
+            <x-input-label for="login" :value="__('Email Address or Phone Number')" />
+            <div class="input-wrapper">
+                <i class="fas fa-user input-icon-left"></i>
+                <input
+                    id="login"
+                    type="text"
+                    name="login"
+                    :value="old('login')"
+                    required
+                    autofocus
+                    autocomplete="username"
+                    class="form-control-custom @error('login') is-invalid @enderror"
+                    placeholder="example@email.com or +255 123 456 789"
+                />
+            </div>
+            @error('login')
+                <span class="text-danger-custom mt-2">{{ $message }}</span>
+            @enderror
         </div>
 
         <!-- Password -->
-        <div class="mt-4">
+        <div class="form-group mt-3">
             <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+            <div class="input-wrapper">
+                <i class="fas fa-lock input-icon-left"></i>
+                <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    required
+                    autocomplete="current-password"
+                    class="form-control-custom has-icon-right @error('password') is-invalid @enderror"
+                    placeholder="Enter your password"
+                />
+                <button
+                    type="button"
+                    class="password-toggle-btn"
+                    id="togglePassword"
+                    onclick="togglePasswordVisibility()"
+                    title="Show password"
+                    aria-label="Toggle password visibility"
+                >
+                    <i class="fas fa-eye" id="passwordIcon"></i>
+                </button>
+            </div>
+            @error('password')
+                <span class="text-danger-custom mt-2">{{ $message }}</span>
+            @enderror
         </div>
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+        <!-- Remember Me & Forgot Password -->
+        <div class="form-options-row">
+            <div class="remember-me-group">
+                <input id="remember_me" type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}>
+                <label for="remember_me">{{ __('Remember me') }}</label>
+            </div>
 
-        <div class="flex items-center justify-end mt-4">
             @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
+                <a class="forgot-password-link" href="{{ route('password.request') }}">
                     {{ __('Forgot your password?') }}
                 </a>
             @endif
+        </div>
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
+        <!-- Login Button -->
+        <div class="mt-2">
+            <button type="submit" class="btn-login" id="loginBtn">
+                <span class="btn-text">
+                    <i class="fas fa-sign-in-alt"></i>
+                    {{ __('Log in') }}
+                </span>
+                <span class="spinner"></span>
+            </button>
         </div>
     </form>
 </x-guest-layout>
+
+@push('scripts')
+<script>
+    function togglePasswordVisibility() {
+        const passwordInput = document.getElementById('password');
+        const passwordIcon = document.getElementById('passwordIcon');
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            passwordIcon.classList.remove('fa-eye');
+            passwordIcon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            passwordIcon.classList.remove('fa-eye-slash');
+            passwordIcon.classList.add('fa-eye');
+        }
+    }
+
+    // Add loading state on form submit
+    document.querySelector('form').addEventListener('submit', function() {
+        const btn = document.getElementById('loginBtn');
+        btn.classList.add('loading');
+        btn.disabled = true;
+    });
+</script>
+@endpush

@@ -34,6 +34,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Relationship: User has one PatientProfile
+     */
+    public function patientProfile()
+    {
+        return $this->hasOne(PatientProfile::class);
+    }
+
+    /**
      * Role Checks
      */
     public function isAdmin()
