@@ -36,11 +36,12 @@ class AppointmentController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'service_type' => ['required', 'string'],
-            'preferred_date' => ['required', 'date', 'after:today'],
-            'preferred_time' => ['required', 'string'],
-            'reason' => ['nullable', 'string', 'max:1000'],
-            'facility_id' => ['nullable', 'string'],
+            'service_type'    => ['required', 'string'],
+            'preferred_date'  => ['required', 'date', 'after:today'],
+            'preferred_time'  => ['required', 'string'],
+            'reason'          => ['nullable', 'string', 'max:1000'],
+            'facility_name'   => ['nullable', 'string'],
+            'facility_region' => ['nullable', 'string'],
         ]);
 
         // Enforce exclusion of basic screening from booking as per md.md
@@ -53,17 +54,21 @@ class AppointmentController extends Controller
             }
         }
 
-        $appointment = new Appointment($validated);
+        $appointment = new Appointment([
+            'service_type'   => $validated['service_type'],
+            'preferred_date' => $validated['preferred_date'],
+            'preferred_time' => $validated['preferred_time'],
+            'reason'         => $validated['reason'] ?? null,
+            'facility_name'    => $validated['facility_name'] ?? null,
+            'facility_region'  => $validated['facility_region'] ?? null,
+        ]);
         $appointment->user_id = Auth::id();
         $appointment->status = 'pending';
         
-        // Automated scheduling placeholder: Generating unique queue number
-        $appointment->queue_number = 'Q-' . strtoupper(substr(uniqid(), -5));
-        
         $appointment->save();
 
-        return redirect()->route('patient.dashboard')
-            ->with('success', 'Appointment request submitted! Queue Number: ' . $appointment->queue_number);
+        return redirect()->route('patient.appointments.index')
+            ->with('success', 'Appointment request submitted! Your appointment ID is ' . $appointment->queue_number);
     }
 
     /**

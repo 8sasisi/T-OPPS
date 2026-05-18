@@ -60,6 +60,8 @@
 
         /* Sidebar Styles */
         .sidebar {
+            position: fixed;
+            top: 0;
             min-height: calc(100vh - 65px);
             background: white;
             border-right: 1px solid #e2ede7;
@@ -189,6 +191,18 @@
             color: #6c8b7c;
         }
 
+        /* Sidebar Overlay */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1045;
+            display: none;
+        }
+
      /* Responsive */
         @media (max-width: 992px) {
             .sidebar {
@@ -196,7 +210,7 @@
                 left: -300px;
                 top: 65px;
                 transition: left 0.3s ease, width 0.3s ease;
-                z-index: 1050;
+                z-index: 1050; /* Higher than overlay */
                 width: 280px;
                 height: calc(100vh - 65px);
                 overflow-y: auto;
@@ -290,18 +304,14 @@
                 padding: 0.75rem !important;
             }
         }
-            .sidebar.show {
-                left: 0;
-            }
-            .main-content {
-                margin-left: 0 !important;
-            }
-        }
     </style>
 
     @stack('styles')
 </head>
 <body>
+    @php
+        $toppsUnreadNotificationCount = auth()->user()->patientProfile()->exists() ? 2 : 3;
+    @endphp
 
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
@@ -328,9 +338,9 @@
                         </a>
                     </li>
                     <li>
-                        <a class="dropdown-item" href="#">
+                        <a class="dropdown-item {{ request()->routeIs('notifications.index') ? 'active' : '' }}" href="{{ route('notifications.index') }}">
                             <i class="fas fa-bell me-2"></i> Notifications
-                            <span class="badge bg-danger rounded-pill ms-2">3</span>
+                            <span class="badge bg-danger rounded-pill ms-2">{{ $toppsUnreadNotificationCount }}</span>
                         </a>
                     </li>
                     <li><hr class="dropdown-divider"></li>
@@ -367,7 +377,12 @@
                         @endauth
 
                         <li class="nav-item mt-3">
-                            <a class="nav-link text-muted" href="{{ route('profile.edit') }}">
+                            <a class="nav-link {{ request()->routeIs('notifications.index') ? 'active' : 'text-muted' }}" href="{{ route('notifications.index') }}">
+                                <i class="fas fa-bell"></i> Notifications
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('profile.edit') ? 'active' : 'text-muted' }}" href="{{ route('profile.edit') }}">
                                 <i class="fas fa-user-cog"></i> Account Settings
                             </a>
                         </li>

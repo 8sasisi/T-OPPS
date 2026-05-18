@@ -5,27 +5,32 @@
     </a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="#">
+    <a class="nav-link {{ request()->routeIs('patient.appointments.create') ? 'active' : '' }}"
+       href="{{ route('patient.appointments.create') }}">
         <i class="fas fa-calendar-plus"></i> Book Appointment
     </a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="#">
+    <a class="nav-link {{ request()->routeIs('patient.appointments.index') ? 'active' : '' }}"
+       href="{{ route('patient.appointments.index') }}">
         <i class="fas fa-calendar-alt"></i> My Appointments
     </a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="#">
+    <a class="nav-link {{ request()->routeIs('patient.medical-records.*') ? 'active' : '' }}"
+       href="{{ route('patient.medical-records.index') }}">
         <i class="fas fa-file-medical"></i> Medical Records
     </a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="#">
+    <a class="nav-link {{ request()->routeIs('patient.vaccinations.*') ? 'active' : '' }}"
+       href="{{ route('patient.vaccinations.index') }}">
         <i class="fas fa-syringe"></i> Vaccination History
     </a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="#">
-        <i class="fas fa-chalkboard-user"></i> Health Education
+    <a class="nav-link {{ request()->routeIs('patient.education.*') ? 'active' : '' }}"
+       href="{{ route('patient.education.index') }}">
+        <i class="fas fa-book-open"></i> Health Education
     </a>
 </li>

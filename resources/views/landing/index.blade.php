@@ -11,7 +11,7 @@
         <button class="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Toggle menu">
             <i class="fas fa-bars"></i>
         </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="landing-nav" id="navbarNav">
             <ul class="navbar-nav ms-auto nav-links">
                 <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
                 <li class="nav-item"><a class="nav-link" href="#howitworks">How It Works</a></li>
@@ -50,11 +50,9 @@
                     <a href="#features" class="btn-outline-custom"><i class="fas fa-play-circle"></i> See How It Works</a>
                 </div>
             </div>
-<div class="col-lg-6 text-center">
-    <div style="background: linear-gradient(145deg, #016a4e20, #c8f0e3); border-radius: 50%; width: 320px; height: 320px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
-        <i class="fas fa-stethoscope" style="font-size: 8rem; color: #016a4e;"></i>
-    </div>
-</div>
+            <div class="col-lg-6 text-center hero-image">
+                <i class="fas fa-stethoscope"></i>
+            </div>
         </div>
     </div>
 </section>
@@ -231,7 +229,7 @@
         } else {
             navLinks.classList.add('active');
             btn.classList.remove('fa-bars');
-            btn.classList.add('fa-ti-times');
+            btn.classList.add('fa-times');
         }
     }
 

@@ -4,17 +4,19 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class Appointment extends Model
 {
     protected $fillable = [
         'user_id',
         'service_type',
-        'facility_id',
         'preferred_date',
         'preferred_time',
-        'status',
         'reason',
+        'facility_name',
+        'facility_region',
+        'status',
         'queue_number'
     ];
 
@@ -30,6 +32,24 @@ class Appointment extends Model
         'preferred_time' => 'encrypted',
         'reason' => 'encrypted',
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(function (Appointment $appointment) {
+            if (! $appointment->queue_number) {
+                $appointment->queue_number = static::generateQueueNumber();
+            }
+        });
+    }
+
+    public static function generateQueueNumber(): string
+    {
+        do {
+            $number = 'TOPPS-' . now()->format('Ymd') . '-' . Str::upper(Str::random(6));
+        } while (static::where('queue_number', $number)->exists());
+
+        return $number;
+    }
 
     /**
      * Get the user that owns the appointment.

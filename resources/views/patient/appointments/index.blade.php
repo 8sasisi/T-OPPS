@@ -30,23 +30,40 @@
             You have no appointments yet. <a href="{{ route('patient.appointments.create') }}" class="alert-link">Book your first appointment</a>.
         </div>
     @else
-        <div class="table-responsive">
-            <table class="table table-hover align-middle">
-                <thead class="table-light">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Appointment ID</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Service Type</th>
+                    <th>Facility</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($appointments as $appointment)
                     <tr>
-                        <th>Date</th>
-                        <th>Time</th>
-                        <th>Service Type</th>
-                        <th>Status</th>
-                        <th class="text-end">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($appointments as $appointment)
-                        <tr>
-                            <td>{{ \Carbon\Carbon::parse($appointment->preferred_date)->format('M d, Y') }}</td>
-                            <td>{{ \Carbon\Carbon::parse($appointment->preferred_time)->format('h:i A') }}</td>
-                            <td>{{ $appointment->service_type }}</td>
+                        <td>
+                            <span class="badge bg-light text-dark border">{{ $appointment->queue_number }}</span>
+                        </td>
+                        <td>{{ \Carbon\Carbon::parse($appointment->preferred_date)->format('M d, Y') }}</td>
+                        <td>{{ \Carbon\Carbon::parse($appointment->preferred_time)->format('h:i A') }}</td>
+                        <td>{{ $appointment->service_type }}</td>
+                        <td>
+                            @if ($appointment->facility_name)
+                                <div>
+                                    <span class="fw-semibold">{{ $appointment->facility_name }}</span>
+                                    @if ($appointment->facility_region)
+                                        <br><small class="text-muted"><i class="fas fa-map-marker-alt me-1"></i>{{ $appointment->facility_region }}</small>
+                                    @endif
+                                </div>
+                            @else
+                                <span class="text-muted">—</span>
+                            @endif
+                        </td>
                             <td>
                                 <span class="badge 
                                     @if ($appointment->status === 'pending') bg-warning text-dark

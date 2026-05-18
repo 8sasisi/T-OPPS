@@ -16,9 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);
 
-        // Redirect unauthenticated users to the landing page
-        Authenticate::redirectUsing(function () {
-            return route('landing');
+        // Store the intended URL so redirect()->intended() works after login
+        Authenticate::redirectUsing(function ($request) {
+            $request->session()->put('url.intended', $request->fullUrl());
+            return route('login');
         });
     })
     ->withExceptions(function (Exceptions $exceptions): void {

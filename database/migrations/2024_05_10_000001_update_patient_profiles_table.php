@@ -6,43 +6,80 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Correct the patient_profiles table.
+     *
+     * The original create migration (batch 2) created the table with:
+     *   full_name | phone_number | timestamps
+     *
+     * The failed sibling update tried to:
+     *   ① dropColumn('full_name')      ← FAILS because MySQL errors on DROP COLUMN of non-existent column in same ALTER TABLE
+     *   ① add 16 new columns            ← never reached
+     *
+     * Result: the database ended up with only:
+     *   first_name | middle_name | last_name | phone_number | timestamps
+     *
+     * This repaired migration:
+     *   • Drops the missing `full_name` column ONLY if it somehow exists.
+     *   • Converts the orphaned `text` columns (`first_name`, `middle_name`,
+     *     `last_name`) to proper `string(255)` to match the PatientProfile model.
+     *   • Adds every registration field the registration form and
+     *     PatientProfileController expect, behind hasColumn guards so
+     *     re-running is always idempotent.
+     */
     public function up(): void
     {
         Schema::table('patient_profiles', function (Blueprint $table) {
-            // Drop the old full_name column if it exists
+            // ── Remove any leftover `full_name` from the original create ────
             if (Schema::hasColumn('patient_profiles', 'full_name')) {
                 $table->dropColumn('full_name');
             }
 
-            // Adding new registration fields
-            // Using text type for encrypted fields to handle string length overhead
-            $table->text('first_name')->nullable()->after('user_id');
-            $table->text('middle_name')->nullable()->after('first_name');
-            $table->text('last_name')->nullable()->after('middle_name');
-            $table->text('age')->nullable()->after('date_of_birth');
-            $table->text('gender')->nullable()->after('age');
-            $table->text('educational_level')->nullable()->after('phone_number');
-            $table->text('country')->nullable()->after('educational_level');
-            $table->text('religion')->nullable()->after('country');
-            $table->text('tribe')->nullable()->after('religion');
-            $table->text('marital_status')->nullable()->after('tribe');
-            $table->text('occupation')->nullable()->after('marital_status');
-            $table->text('veo')->nullable()->after('occupation');
-            $table->text('region')->nullable()->after('veo');
-            $table->text('lga')->nullable()->after('region');
+            // ── Normalise name columns from orphaned text → proper string ────
+            if (Schema::hasColumn('patient_profiles', 'first_name')) {
+                $table->string('first_name', 255)->nullable()->change();
+            }
+            if (Schema::hasColumn('patient_profiles', 'middle_name')) {
+                $table->string('middle_name', 255)->nullable()->change();
+            }
+            if (Schema::hasColumn('patient_profiles', 'last_name')) {
+                $table->string('last_name', 255)->nullable()->change();
+            }
+            if (Schema::hasColumn('patient_profiles', 'age')) {
+                $table->string('age', 50)->nullable()->change();
+            }
+
+            // ── Registration fields expected by PatientProfileController ─────
+            $columns = [
+                'date_of_birth'               => 'date',
+                'gender'                      => 'string',
+                'educational_level'           => 'string',
+                'country'                     => 'string',
+                'religion'                    => 'string',
+                'tribe'                       => 'string',
+                'marital_status'              => 'string',
+                'occupation'                  => 'string',
+                'veo'                         => 'string',
+                'region'                      => 'string',
+                'lga'                         => 'string',
+                'residence'                   => 'string',
+                'next_of_kin_name'            => 'string',
+                'next_of_kin_phone'           => 'string',
+                'next_of_kin_relationship'    => 'string',
+            ];
+
+            foreach ($columns as $name => $type) {
+                if (! Schema::hasColumn('patient_profiles', $name)) {
+                    $table->{$type}($name)->nullable();
+                }
+            }
         });
     }
 
     public function down(): void
     {
         Schema::table('patient_profiles', function (Blueprint $table) {
-            $table->string('full_name')->nullable()->after('user_id');
-            
-            $table->dropColumn([
-                'first_name', 'middle_name', 'last_name', 'age', 'gender',
-                'educational_level', 'country', 'religion', 'tribe',
-                'marital_status', 'occupation', 'veo', 'region', 'lga'
-            ]);
+            $table->dropIfExists('patient_profiles');
         });
     }
 };

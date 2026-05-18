@@ -795,6 +795,28 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        window.togglePasswordVisibility = function (passwordId = 'password', toggleId = null) {
+            const passwordInput = document.getElementById(passwordId);
+            const toggleButton = toggleId ? document.getElementById(toggleId) : document.getElementById('togglePassword');
+
+            if (!passwordInput || !toggleButton) {
+                return;
+            }
+
+            const icon = toggleButton.querySelector('i');
+            const isHidden = passwordInput.type === 'password';
+
+            passwordInput.type = isHidden ? 'text' : 'password';
+            toggleButton.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+            toggleButton.setAttribute('title', isHidden ? '{{ __('Hide password') }}' : '{{ __('Show password') }}');
+
+            if (icon) {
+                icon.classList.toggle('fa-eye', !isHidden);
+                icon.classList.toggle('fa-eye-slash', isHidden);
+            }
+        };
+    </script>
     @stack('scripts')
 </body>
 </html>

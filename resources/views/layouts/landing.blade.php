@@ -84,6 +84,11 @@
             margin-left: 2rem;
         }
         .nav-links a:hover { color: #016a4e; }
+        .landing-nav {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+        }
         .btn-nav {
             background: #016a4e;
             color: white !important;
@@ -316,6 +321,7 @@
                 padding: 0.75rem 1rem;
             }
             .nav-links {
+                display: flex;
                 position: fixed;
                 top: 73px;
                 left: 0;

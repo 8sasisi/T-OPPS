@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use App\Models\Patient;
+use App\Models\Facility;
 
 class DatabaseSeeder extends Seeder
 {
@@ -48,5 +49,8 @@ class DatabaseSeeder extends Seeder
             ['user_id' => $user->id],
             []
         );
+
+        // Seed healthcare facilities (regions + hospitals in Tanzania)
+        $this->call(FacilitiesSeeder::class);
     }
 }
