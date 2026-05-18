@@ -10,7 +10,7 @@
         <div>
             <h1 class="h4 h-md-3 mb-1">Medical Records</h1>
             <p class="mb-0 text-muted small">View your lab results, prescriptions, and clinical notes</p>
-        </div>
+    </div>
         <a href="{{ route('patient.dashboard') }}" class="btn btn-outline-primary rounded-pill mb-2 mb-sm-0">
             <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
         </a>
@@ -23,8 +23,7 @@
             </div>
             <h5 class="text-muted mb-2">No Medical Records Found</h5>
             <p class="text-muted mb-4 small">
-                Your medical records, lab results, and prescriptions will appear here once uploaded by our healthcare team.
-            </p>
+                Your medical records will appear here once uploaded by our healthcare team.            </p>
             <span class="badge" style="background: #c8f0e3; color: #016a4e;">
                 <i class="fas fa-shield-alt me-1"></i>AES-256 Encrypted
             </span>

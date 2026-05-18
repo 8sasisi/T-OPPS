@@ -255,14 +255,16 @@
         });
     });
 
-    // Add animation classes on page load
+    // Add animation classes after initial paint
     document.addEventListener('DOMContentLoaded', function() {
-        const animatedElements = document.querySelectorAll('.feature-card, .step, .testimonial, .hero-content, .hero-image');
-        animatedElements.forEach((el, index) => {
-            el.classList.add('animate-up');
-            if (index < 4) {
-                el.classList.add(`delay-${index + 1}`);
-            }
+        requestAnimationFrame(function() {
+            const animatedElements = document.querySelectorAll('.hero-content, .hero-image, .hero-badge, .section-title, .feature-card, .step, .testimonial, .security-banner');
+            animatedElements.forEach((el, index) => {
+                el.classList.add('animate-up');
+                if (index < 4) {
+                    el.classList.add(`delay-${index + 1}`);
+                }
+            });
         });
     });
 </script>

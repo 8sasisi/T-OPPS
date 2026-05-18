@@ -14,6 +14,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+    <meta name="theme-color" content="#016a4e">
+    <link rel="apple-touch-icon" href="{{ asset('icons/icon-192.png') }}">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     
     <style>
         * {
@@ -25,14 +31,15 @@
         body {
             font-family: 'Inter', sans-serif;
             background: #ffffff;
-            color: #1a2e28;
+            color: #1c3a31;
             overflow-x: hidden;
         }
 
         /* Animations */
         @keyframes fadeUp {
-            0% { opacity: 0; transform: translateY(30px); }
-            100% { opacity: 1; transform: translateY(0); }
+            0% { opacity: 0; transform: translateY(30px); visibility: hidden; }
+            2% { visibility: visible; }
+            100% { opacity: 1; transform: translateY(0); visibility: visible; }
         }
         @keyframes float {
             0% { transform: translateY(0px); }
@@ -41,8 +48,19 @@
         }
 
         .animate-up {
-            animation: fadeUp 0.8s ease forwards;
+            animation: fadeUp 0.8s ease both;
             opacity: 0;
+            visibility: hidden;
+        }
+        .feature-card,
+        .step,
+        .testimonial,
+        .hero-content,
+        .hero-image,
+        .section-title,
+        .security-banner {
+            opacity: 0;
+            visibility: hidden;
         }
         .delay-1 { animation-delay: 0.1s; }
         .delay-2 { animation-delay: 0.2s; }
@@ -57,8 +75,8 @@
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-            border-bottom: 1px solid #e2ede7;
+            box-shadow: 0 4px 20px rgba(21, 21, 21, 0.03);
+            border-bottom: 1px solid #c5d3cc;
         }
         .logo {
             display: flex;
@@ -142,13 +160,22 @@
         }
         .hero-image {
             animation: float 4s ease-in-out infinite;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 360px;
         }
         .hero-image i {
-            font-size: 16rem;
-            color: #016a4e20;
+            width: min(320px, 100%);
+            height: min(320px, 100%);
+            font-size: 14rem;
+            color: #016a4e;
             background: linear-gradient(145deg, #016a4e10, #c8f0e3);
             border-radius: 50%;
-            padding: 1rem;
+            padding: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         /* Feature Cards */
@@ -320,6 +347,9 @@
             .navbar-custom {
                 padding: 0.75rem 1rem;
             }
+            .landing-nav {
+                display: none;
+            }
             .nav-links {
                 display: flex;
                 position: fixed;
@@ -348,6 +378,9 @@
             }
             .mobile-menu-btn {
                 display: block;
+                position: absolute;
+                right: 1rem;
+                top: 1rem;
             }
             .hero {
                 padding: 2rem 1rem;

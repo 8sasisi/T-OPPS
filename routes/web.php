@@ -41,6 +41,10 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:staff')
         ->name('staff.dashboard');
 
+    Route::get('/staff/patients',      [DashboardController::class, 'staffPatients'])
+        ->middleware('role:staff')
+        ->name('staff.patients.index');
+
     Route::get('/admin/dashboard',     [DashboardController::class, 'admin'])
         ->middleware('role:admin')
         ->name('admin.dashboard');
@@ -84,6 +88,14 @@ Route::middleware('auth')->group(function () {
     Route::get('patient/medical-records',                   [PatientMedicalRecordController::class, 'index'])
         ->middleware('role:patient')
         ->name('patient.medical-records.index');
+
+    Route::get('patient/lab-results',                      [PatientMedicalRecordController::class, 'labResults'])
+        ->middleware('role:patient')
+        ->name('patient.lab-results');
+
+    Route::get('patient/prescriptions',                    [PatientMedicalRecordController::class, 'prescriptions'])
+        ->middleware('role:patient')
+        ->name('patient.prescriptions');
 
     Route::get('patient/medical-records/{medicalRecord}',   [PatientMedicalRecordController::class, 'show'])
         ->middleware('role:patient')

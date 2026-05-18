@@ -5,17 +5,17 @@
     </a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="#">
+    <a class="nav-link" href="{{ route('staff.dashboard') }}#appointmentsSection">
         <i class="fas fa-calendar-check"></i> Appointments
     </a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="#">
+    <a class="nav-link" href="{{ route('staff.dashboard') }}#patientsSection">
         <i class="fas fa-users"></i> Patients
     </a>
 </li>
 <li class="nav-item">
-    <a class="nav-link" href="#">
+    <a class="nav-link" href="{{ route('staff.dashboard') }}#preRegSection">
         <i class="fas fa-file-medical"></i> Medical Records
     </a>
 </li>

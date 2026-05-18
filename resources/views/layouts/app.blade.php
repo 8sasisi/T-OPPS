@@ -12,6 +12,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+    <meta name="theme-color" content="#016a4e">
+    <link rel="apple-touch-icon" href="{{ asset('icons/icon-192.png') }}">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <style>
         * {
@@ -334,7 +340,7 @@
                 <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
                     <li>
                         <a class="dropdown-item" href="{{ route('profile.edit') }}">
-                            <i class="fas fa-user me-2"></i> My Profile
+                            <i class="fas fa-user-cog me-2"></i> Account Settings
                         </a>
                     </li>
                     <li>
@@ -376,16 +382,13 @@
                             @endif
                         @endauth
 
-                        <li class="nav-item mt-3">
-                            <a class="nav-link {{ request()->routeIs('notifications.index') ? 'active' : 'text-muted' }}" href="{{ route('notifications.index') }}">
-                                <i class="fas fa-bell"></i> Notifications
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('profile.edit') ? 'active' : 'text-muted' }}" href="{{ route('profile.edit') }}">
-                                <i class="fas fa-user-cog"></i> Account Settings
-                            </a>
-                        </li>
+                        @unless($role === 'patient')
+                            <li class="nav-item mt-3">
+                                <a class="nav-link {{ request()->routeIs('notifications.index') ? 'active' : 'text-muted' }}" href="{{ route('notifications.index') }}">
+                                    <i class="fas fa-bell"></i> Notifications
+                                </a>
+                            </li>
+                        @endunless
                     </ul>
                 </div>
             </nav>
@@ -444,6 +447,15 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(reg => console.log('T-OPPS service worker registered.', reg))
+                    .catch(err => console.warn('Service worker registration failed:', err));
+            });
+        }
+    </script>
     
     <script>
         // Mobile sidebar toggle

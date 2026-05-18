@@ -228,37 +228,6 @@
         'nurses' => 8,
         'phone' => '+255 22 211 1234',
     ];
-
-    $appointments = collect([
-        ['time' => '09:00 AM', 'patient' => 'John M.', 'service' => 'General Medicine', 'status' => 'Confirmed', 'action' => 'Check-in'],
-        ['time' => '09:30 AM', 'patient' => 'Sarah K.', 'service' => 'Pediatrics', 'status' => 'Waiting', 'action' => 'View'],
-        ['time' => '10:00 AM', 'patient' => 'Ali H.', 'service' => 'Cardiology', 'status' => 'In Progress', 'action' => 'Complete'],
-        ['time' => '10:30 AM', 'patient' => 'Fatma S.', 'service' => 'Maternity', 'status' => 'Cancelled', 'action' => 'Reschedule'],
-        ['time' => '11:00 AM', 'patient' => 'James L.', 'service' => 'Dental', 'status' => 'Confirmed', 'action' => 'Check-in'],
-        ['time' => '11:30 AM', 'patient' => 'Mary J.', 'service' => 'General Medicine', 'status' => 'Confirmed', 'action' => 'Check-in'],
-    ]);
-
-    $preRegistrations = [
-        ['name' => 'John Doe', 'date' => 'Today, 08:45 AM', 'facility' => 'Muhimbili National Hospital', 'status' => 'Pending Review'],
-        ['name' => 'Sara Komba', 'date' => 'Today, 09:05 AM', 'facility' => 'Mwananyamala Hospital', 'status' => 'Documents Needed'],
-        ['name' => 'Ali Hassan', 'date' => 'Today, 09:18 AM', 'facility' => 'Muhimbili National Hospital', 'status' => 'Pending Review'],
-        ['name' => 'Fatma Said', 'date' => 'Yesterday, 04:40 PM', 'facility' => 'Amana Hospital', 'status' => 'Pending Review'],
-        ['name' => 'Peter Lucas', 'date' => 'Yesterday, 03:25 PM', 'facility' => 'Temeke Regional Hospital', 'status' => 'Documents Needed'],
-    ];
-
-    $queue = [
-        ['number' => 1, 'patient' => 'Ali M.', 'arrival' => '09:15 AM', 'service' => 'General', 'wait' => '10 mins'],
-        ['number' => 2, 'patient' => 'Sara K.', 'arrival' => '09:30 AM', 'service' => 'Pediatrics', 'wait' => '25 mins'],
-        ['number' => 3, 'patient' => 'John J.', 'arrival' => '09:45 AM', 'service' => 'Lab', 'wait' => '15 mins'],
-    ];
-
-    $activities = [
-        ['time' => '10:30 AM', 'icon' => 'fa-user-clock', 'text' => 'New pre-registration from John Doe', 'link' => 'Review'],
-        ['time' => '10:15 AM', 'icon' => 'fa-check-circle', 'text' => 'Appointment #2345 completed by Dr. Smith', 'link' => 'Open'],
-        ['time' => '10:00 AM', 'icon' => 'fa-vial', 'text' => 'Lab results uploaded for patient Sarah', 'link' => 'View'],
-        ['time' => '09:45 AM', 'icon' => 'fa-sign-in-alt', 'text' => 'Patient Ali checked in for appointment', 'link' => 'Queue'],
-        ['time' => '09:30 AM', 'icon' => 'fa-ban', 'text' => 'Appointment #2340 cancelled by patient', 'link' => 'Details'],
-    ];
 @endphp
 
 <div class="container-fluid px-4 py-3 staff-dashboard">
@@ -337,44 +306,44 @@
         <div class="col-12 col-sm-6 col-xl-3">
             <div class="staff-card staff-stat h-100">
                 <div class="d-flex justify-content-between align-items-start">
-                    <div><p class="staff-muted small mb-2">Total Appointments</p><div class="staff-stat-number">24</div></div>
+                    <div><p class="staff-muted small mb-2">Total Patients</p><div class="staff-stat-number">{{ $patients->count() }}</div></div>
+                    <div class="staff-stat-icon"><i class="fas fa-user-injured"></i></div>
+                </div>
+                <div class="staff-muted small mt-3">Active patient accounts</div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="staff-card staff-stat h-100">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div><p class="staff-muted small mb-2">Open Appointments</p><div class="staff-stat-number">{{ $appointments->count() }}</div></div>
                     <div class="staff-stat-icon"><i class="fas fa-calendar-day"></i></div>
                 </div>
-                <div class="staff-muted small mt-3">8 completed, 16 pending</div>
+                <div class="staff-muted small mt-3">Today and upcoming slots</div>
             </div>
         </div>
         <div class="col-12 col-sm-6 col-xl-3">
             <div class="staff-card staff-stat h-100">
                 <div class="d-flex justify-content-between align-items-start">
-                    <div><p class="staff-muted small mb-2">Awaiting Approval</p><div class="staff-stat-number">12</div></div>
-                    <div class="staff-stat-icon"><i class="fas fa-user-clock"></i></div>
+                    <div><p class="staff-muted small mb-2">Lab Results</p><div class="staff-stat-number">{{ $recordTotals['lab'] ?? 0 }}</div></div>
+                    <div class="staff-stat-icon"><i class="fas fa-vial"></i></div>
                 </div>
-                <div class="staff-muted small mt-3">Need review today</div>
+                <div class="staff-muted small mt-3">Records ready for review</div>
             </div>
         </div>
         <div class="col-12 col-sm-6 col-xl-3">
             <div class="staff-card staff-stat h-100">
                 <div class="d-flex justify-content-between align-items-start">
-                    <div><p class="staff-muted small mb-2">In Queue</p><div class="staff-stat-number">7</div></div>
-                    <div class="staff-stat-icon"><i class="fas fa-users"></i></div>
+                    <div><p class="staff-muted small mb-2">Prescriptions</p><div class="staff-stat-number">{{ $recordTotals['prescription'] ?? 0 }}</div></div>
+                    <div class="staff-stat-icon"><i class="fas fa-pills"></i></div>
                 </div>
-                <div class="staff-muted small mt-3">Average wait: 25 mins</div>
-            </div>
-        </div>
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="staff-card staff-stat h-100">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div><p class="staff-muted small mb-2">Free Slots Today</p><div class="staff-stat-number">15</div></div>
-                    <div class="staff-stat-icon"><i class="fas fa-hourglass-half"></i></div>
-                </div>
-                <div class="staff-muted small mt-3">Next slot: 2:30 PM</div>
+                <div class="staff-muted small mt-3">Medication orders available</div>
             </div>
         </div>
     </div>
 
     <div class="row g-4">
         <div class="col-12 col-xl-8">
-            <div class="staff-card p-3 p-md-4 h-100">
+            <div class="staff-card p-3 p-md-4 h-100" id="appointmentsSection">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h2 class="staff-section-title"><i class="fas fa-calendar-day text-primary me-2"></i>Today's Appointments</h2>
                     <span class="badge rounded-pill status-confirmed" id="appointmentCount">{{ $appointments->count() }} shown</span>
@@ -413,18 +382,18 @@
         </div>
 
         <div class="col-12 col-xl-4">
-            <div class="staff-card p-3 p-md-4 h-100">
+            <div class="staff-card p-3 p-md-4 h-100" id="preRegSection">
                 <h2 class="staff-section-title mb-3"><i class="fas fa-user-clock text-warning me-2"></i>Pending Pre-Registrations</h2>
                 <div class="d-grid gap-3">
-                    @foreach($preRegistrations as $registration)
+                    @forelse($pendingProfiles as $registration)
                         <div class="border rounded-4 p-3 pre-reg-item">
                             <div class="d-flex justify-content-between gap-2">
                                 <div>
-                                    <div class="fw-bold">{{ $registration['name'] }}</div>
-                                    <div class="small staff-muted">{{ $registration['date'] }}</div>
-                                    <div class="small staff-muted">{{ $registration['facility'] }}</div>
+                                    <div class="fw-bold">{{ $registration->user?->name ?? 'New patient' }}</div>
+                                    <div class="small staff-muted">{{ $registration->created_at?->format('M d, h:i A') ?? 'Recently' }}</div>
+                                    <div class="small staff-muted">New profile request</div>
                                 </div>
-                                <span class="status-badge {{ $registration['status'] === 'Documents Needed' ? 'status-docs' : 'status-review' }}">{{ $registration['status'] }}</span>
+                                <span class="status-badge status-review">Pending Review</span>
                             </div>
                             <div class="d-flex flex-wrap gap-2 mt-3">
                                 <button type="button" class="btn btn-sm btn-success pre-reg-action">Approve</button>
@@ -432,7 +401,11 @@
                                 <button type="button" class="btn btn-sm btn-soft">View Details</button>
                             </div>
                         </div>
-                    @endforeach
+                    @empty
+                        <div class="border rounded-4 p-3 pre-reg-item text-center staff-muted">
+                            No pending pre-registrations at the moment.
+                        </div>
+                    @endforelse
                 </div>
             </div>
         </div>
@@ -473,6 +446,36 @@
                     <div class="col-12 col-sm-6"><button type="button" class="quick-action"><i class="fas fa-sign-in-alt" style="background:#17a2b8;"></i>Check-in Patient</button></div>
                     <div class="col-12 col-sm-6"><button type="button" class="quick-action"><i class="fas fa-user-plus" style="background:#6f42c1;"></i>Add Walk-in</button></div>
                     <div class="col-12 col-sm-6"><button type="button" class="quick-action"><i class="fas fa-chart-bar" style="background:#6c757d;"></i>Generate Report</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12" id="patientsSection">
+            <div class="staff-card p-3 p-md-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="staff-section-title"><i class="fas fa-users text-primary me-2"></i>Patient Directory</h2>
+                    <span class="badge rounded-pill bg-primary text-white">{{ $patients->count() }} patients</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr><th>Patient</th><th>Contact</th><th>Profile</th><th class="text-end">Actions</th></tr>
+                        </thead>
+                        <tbody>
+                            @forelse($patients as $patient)
+                                <tr>
+                                    <td>{{ $patient->name }}</td>
+                                    <td>{{ $patient->email }}</td>
+                                    <td>{{ $patient->patient?->gender ?? 'N/A' }}</td>
+                                    <td class="text-end"><button type="button" class="btn btn-sm btn-soft">View Profile</button></td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="text-center staff-muted">No patient accounts found.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>

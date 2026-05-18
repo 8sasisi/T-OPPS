@@ -39,7 +39,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Patient User',
                 'phone' => '255700000003',
-                'password' => bcrypt('password'),
+                'password' => bcrypt('sammsasisi'),
                 'role' => 'patient',
             ]
         );
