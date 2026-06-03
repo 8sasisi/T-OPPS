@@ -23,8 +23,8 @@
         </div>
         <div class="col-12 col-sm-6 col-lg-3">
             <div class="stat-card bg-success text-white p-3 h-100">
-                <h6 class="mb-2 opacity-75 small">Staff</h6>
-                <h2 class="mb-0 h2">{{ $stats['total_staff'] ?? 0 }}</h2>
+                <h6 class="mb-2 opacity-75 small">Receptionists</h6>
+                <h2 class="mb-0 h2">{{ $stats['total_receptionists'] ?? 0 }}</h2>
                 <small class="text-white-50">Active</small>
             </div>
         </div>

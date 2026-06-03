@@ -1,9 +1,3 @@
-<li class="nav-item debug-marker">
-    <span class="badge bg-danger text-white mb-2 d-inline-block">DEBUG: patient-sidebar included</span>
-</li>
-
-<!-- debug marker above: remove after verification -->
-
 <li class="nav-item">
     <a class="nav-link {{ request()->routeIs('patient.dashboard') ? 'active' : '' }}"
        href="{{ route('patient.dashboard') }}">

@@ -22,14 +22,14 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Create Staff (only if not exists)
+        // Create Receptionist (only if not exists)
         User::firstOrCreate(
-            ['email' => 'staff@topps.com'],
+            ['email' => 'receptionist@topps.com'],
             [
-                'name' => 'Staff User',
+                'name' => 'Receptionist User',
                 'phone' => '255700000002',
                 'password' => bcrypt('password'),
-                'role' => 'staff',
+                'role' => 'receptionist',
             ]
         );
 

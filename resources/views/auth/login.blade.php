@@ -19,7 +19,7 @@
                     autofocus
                     autocomplete="username"
                     class="form-control-custom @error('login') is-invalid @enderror"
-                    placeholder="example@email.com or +255 123 456 789"
+                    placeholder="example@email.com or +255 700 900 009"
                 />
             </div>
             @error('login')
@@ -31,7 +31,7 @@
         <div class="form-group mt-3">
             <x-input-label for="password" :value="__('Password')" />
             <div class="input-wrapper">
-                <i class="fas fa-lock input-icon-left"></i>
+                {{-- <i class="fas fa-lock input-icon-left"></i> --}}
                 <input
                     id="password"
                     type="password"
@@ -102,10 +102,15 @@
     }
 
     // Add loading state on form submit
-    document.querySelector('form').addEventListener('submit', function() {
-        const btn = document.getElementById('loginBtn');
-        btn.classList.add('loading');
-        btn.disabled = true;
+    document.querySelector('form').addEventListener('submit', function(e) {
+        // Only add loading if form is valid
+        const loginInput = document.getElementById('login');
+        const passwordInput = document.getElementById('password');
+        if (loginInput.value && passwordInput.value) {
+            const btn = document.getElementById('loginBtn');
+            btn.classList.add('loading');
+            btn.disabled = true;
+        }
     });
 </script>
 @endpush

@@ -348,7 +348,7 @@
                 padding: 0.75rem 1rem;
             }
             .landing-nav {
-                display: none;
+                display: block !important;
             }
             .nav-links {
                 display: flex;

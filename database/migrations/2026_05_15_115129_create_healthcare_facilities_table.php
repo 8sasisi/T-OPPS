@@ -29,7 +29,6 @@ return new class extends Migration
 
             // Fast lookup: search by name within a region
             $table->index(['region', 'is_active']);
-            $table->fullText('name');
         });
     }
 

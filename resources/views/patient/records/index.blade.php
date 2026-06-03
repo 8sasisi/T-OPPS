@@ -40,7 +40,7 @@
                         @if(isset($records[$key]) && $records[$key]->count() > 0)
                             <div class="list-group list-group-flush">
                                 @foreach($records[$key]->take(2) as $record)
-                                <a href="{{ route('patient.records.show', $record) }}" class="list-group-item list-group-item-action px-0 border-0 d-flex justify-content-between align-items-center" style="background: transparent;">
+                                <a href="{{ route('patient.medical-records.show', $record) }}" class="list-group-item list-group-item-action px-0 border-0 d-flex justify-content-between align-items-center" style="background: transparent;">
                                     <div>
                                         <div style="color: #1e4a3b; font-weight: 500; font-size: 0.95rem;">{{ $record->title }}</div>
                                         <small style="color: #8faa9e;">{{ $record->created_at->format('M d, Y') }}</small>
@@ -50,7 +50,7 @@
                                 @endforeach
                             </div>
                             <div class="mt-3">
-                                <a href="{{ route('patient.records.category', $key) }}" class="text-decoration-none fw-bold" style="color: #016a4e; font-size: 0.85rem;">
+                                <a href="{{ route('patient.medical-records.index', ['category' => $key]) }}" class="text-decoration-none fw-bold" style="color: #016a4e; font-size: 0.85rem;">
                                     VIEW ALL <i class="bi bi-arrow-right ms-1"></i>
                                 </a>
                             </div>

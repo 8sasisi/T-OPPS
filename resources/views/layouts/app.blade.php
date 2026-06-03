@@ -2,7 +2,11 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'T-OPPS') }} - @yield('title', 'Dashboard')</title>
 
@@ -32,22 +36,51 @@
             color: #1a2e28;
         }
 
-        /* Navbar Styles */
         .navbar-custom {
-            background: white;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            background: linear-gradient(135deg, #015c46, #023e30);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
             padding: 0.8rem 1rem;
         }
 
         .navbar-brand-custom {
             font-weight: 700;
             font-size: 1.3rem;
-            color: #016a4e !important;
+            color: #ffffff !important;
         }
 
         .navbar-brand-custom i {
-            color: #016a4e;
+            color: #ffffff;
             margin-right: 8px;
+        }
+
+        #sidebarToggle {
+            background: #f0f9f5 !important;
+            border: 1px solid #dde9e3 !important;
+            padding: 0.5rem 0.75rem !important;
+            border-radius: 0.5rem !important;
+            color: #016a4e !important;
+            font-size: 1.3rem !important;
+            display: none !important;
+            transition: all 0.2s ease !important;
+        }
+
+        #sidebarToggle:hover {
+            background: #01523c !important;
+            color: #ffffff !important;
+            border-color: #01523c !important;
+        }
+
+        #sidebarToggle:focus {
+            outline: none !important;
+            box-shadow: 0 0 0 3px rgba(1, 122, 90, 0.2) !important;
+        }
+
+        @media (max-width: 992px) {
+            #sidebarToggle {
+                display: inline-flex !important;
+                align-items: center;
+                justify-content: center;
+            }
         }
 
         .user-dropdown-btn {
@@ -61,102 +94,262 @@
 
         .user-dropdown-btn:hover {
             background: #016a4e;
-            color: white;
+            color: #ffffff;
         }
 
-        /* Sidebar Styles */
         .sidebar {
             position: fixed;
-            top: 0;
+            top: 65px;
+            width: 240px;
             min-height: calc(100vh - 65px);
-            background: white;
-            border-right: 1px solid #e2ede7;
+            background: linear-gradient(135deg, #015c46, #023e30);
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.02);
+            z-index: 1050;
         }
 
         .sidebar .nav-link {
-            color: #2c4a3e;
-            padding: 0.8rem 1rem;
-            margin: 0.2rem 0;
-            border-radius: 0.8rem;
-            transition: all 0.2s;
+            color: rgba(255, 255, 255, 0.9);
             font-weight: 500;
+            padding: 0.85rem 1rem;
+            border-radius: 0.95rem;
+            transition: background 0.2s ease, color 0.2s ease;
         }
 
         .sidebar .nav-link:hover {
-            background: #eef4f0;
-            color: #016a4e;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
         }
 
         .sidebar .nav-link.active {
-            background: #016a4e;
-            color: white;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
         }
 
         .sidebar .nav-link i {
-            width: 24px;
-            margin-right: 10px;
+            color: rgba(255, 255, 255, 0.9);
         }
 
-        /* Main Content */
         .main-content {
-            padding: 1.5rem;
-            min-height: calc(100vh - 65px);
+            padding: 1.5rem 1.5rem 2rem;
+            box-sizing: border-box;
         }
 
-        /* Cards */
+        @media (min-width: 992px) {
+            .main-content {
+                margin-left: 240px;
+                width: calc(100% - 240px);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                position: fixed !important;
+                left: -100% !important;
+                top: 65px !important;
+                transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+                z-index: 1050 !important;
+                width: 280px !important;
+                max-width: 90vw !important;
+                height: calc(100vh - 65px) !important;
+                overflow-y: auto !important;
+                background: linear-gradient(135deg, #015c46, #023e30) !important;
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1) !important;
+                border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+            }
+
+            .sidebar.show {
+                left: 0 !important;
+            }
+
+            .main-content {
+                body {
+                    overflow-x: hidden;
+                }
+                margin-left: 0 !important;
+                width: 100% !important;
+            }
+        }
+                    overflow-x: hidden;
+                    -webkit-font-smoothing: antialiased;
+                    -moz-osx-font-smoothing: grayscale;
+                    min-height: calc(100vh - 65px);
+                }
         .card-custom {
-            border: none;
-            border-radius: 1rem;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            background: #ffffff;
+            border: 1px solid #e2ede7;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .card-custom:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(1, 106, 78, 0.1);
+            box-shadow: 0 25px 35px -12px rgba(1, 106, 78, 0.2);
+            /* Overflow guard utilities: apply these globally to reduce accidental horizontal overflow */
+            .u-no-overflow {
+                overflow-x: hidden !important;
+                max-width: 100% !important;
+            }
+
+            .card, .card-custom {
+                overflow: hidden;
+                word-break: break-word;
+                hyphens: auto;
+            }
+
+            .main-content .row {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
+            .card img, .card-custom img {
+                max-width: 100%;
+                height: auto;
+                display: block;
+            }
+
+            .u-truncate {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
+        .hero-panel {
+            background: linear-gradient(125deg, #f0f9f5 0%, #e2f0ea 100%);
+            border: 1px solid #dde9e3;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(1, 106, 78, 0.1);
+        }
+
+        .hero-panel h1 {
+            color: #1a2e28;
+        }
+
+        .hero-panel p,
+        .hero-panel .text-muted {
+            color: #1f4e3f;
+        }
+
+        .section-panel {
+            background: #f8fbf9;
+            border: 1px solid #dde9e3;
+            border-radius: 1.5rem;
         }
 
         .stat-card {
-            background: linear-gradient(135deg, #016a4e, #028a66);
-            color: white;
-            border: none;
+            background: #ffffff;
+            color: #1a2e28;
+            border: 1px solid #e2ede7;
+            border-radius: 1.5rem;
+        }
+
+        .stat-card .stat-label {
+            color: #1f4e3f;
+            font-weight: 600;
+        }
+
+        .stat-card .stat-value {
+            color: #1a2e28;
+        }
+
+        .stat-card.highlight {
+            background: #f0f9f5;
+        }
+
+        .alert-warning-custom {
+            background: rgba(255, 179, 71, 0.12); /* soft tint from #ffb347 */
+            color: #1a2e28;
+            border: 1px solid rgba(255, 179, 71, 0.22);
             border-radius: 1rem;
+            padding: 0.85rem 1rem;
         }
 
-        /* Buttons */
-        .btn-primary-custom {
-            background: #016a4e;
+        .alert-warning-custom .alert-link {
+            color: #01523c;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(100deg, #016a4e, #028a66);
             border: none;
-            color: white;
-            padding: 0.6rem 1.5rem;
+            color: #ffffff;
             border-radius: 2rem;
-            font-weight: 500;
-            transition: all 0.2s;
+            box-shadow: 0 8px 20px rgba(1, 106, 78, 0.3);
+            transition: all 0.2s ease;
         }
 
-        .btn-primary-custom:hover {
+        .btn-primary:hover,
+        .btn-primary:focus {
             background: #01523c;
-            transform: translateY(-2px);
+            color: #ffffff;
         }
 
-        .btn-outline-custom {
-            border: 1.5px solid #016a4e;
+        .btn-outline-primary {
             background: transparent;
             color: #016a4e;
-            padding: 0.5rem 1.5rem;
+            border: 2px solid #016a4e;
             border-radius: 2rem;
-            font-weight: 500;
         }
 
-        .btn-outline-custom:hover {
-            background: #016a4e10;
+        .btn-outline-primary:hover,
+        .btn-outline-primary:focus {
+            background: rgba(1, 106, 78, 0.08);
+            color: #01523c;
         }
 
-        /* Tables */
+        .btn-outline-primary:hover,
+        .btn-outline-primary:focus {
+            background: rgba(1, 106, 78, 0.08);
+            color: #01523c;
+        }
+
+        .btn-link {
+            color: #016a4e;
+            text-decoration: none;
+        }
+
+        .btn-link:hover,
+        .btn-link:focus {
+            color: #01523c;
+            text-decoration: underline;
+        }
+
+        .text-primary {
+            color: #016a4e !important;
+        }
+
+        .text-muted {
+            color: #8faa9e !important;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status-pill-success {
+            background: #c8f0e3;
+            color: #016a4e;
+        }
+
+        .status-pill-warning {
+            background: #ffb347;
+            color: #1a2e28;
+        }
+
+        .status-pill-info {
+            background: #eef6f2;
+            color: #016a4e;
+        }
+
         .table-custom {
-            background: white;
-            border-radius: 1rem;
+            background: #ffffff;
+            border-radius: 1.5rem;
             overflow: hidden;
         }
 
@@ -165,26 +358,18 @@
             color: #1e4a3b;
         }
 
-        /* Badges */
+        .table-custom th,
+        .table-custom td {
+            border-color: #e2ede7;
+        }
+
         .badge-status {
+            background: #eef6f2;
+            color: #016a4e;
+            border: 1px solid #d4e7df;
             padding: 0.4rem 0.8rem;
             border-radius: 2rem;
             font-weight: 500;
-        }
-
-        .badge-pending {
-            background: #fff3cd;
-            color: #856404;
-        }
-
-        .badge-confirmed {
-            background: #d4edda;
-            color: #155724;
-        }
-
-        .badge-cancelled {
-            background: #f8d7da;
-            color: #721c24;
         }
 
         /* Footer */
@@ -194,7 +379,7 @@
             padding: 1rem;
             text-align: center;
             font-size: 0.8rem;
-            color: #6c8b7c;
+            color: #1e4a3b;
         }
 
         /* Sidebar Overlay */
@@ -204,25 +389,33 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 1045;
+            background: rgba(1, 106, 78, 0.15);
+            z-index: 1040;
             display: none;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
         }
 
      /* Responsive */
         @media (max-width: 992px) {
             .sidebar {
-                position: fixed;
-                left: -300px;
-                top: 65px;
-                transition: left 0.3s ease, width 0.3s ease;
-                z-index: 1050; /* Higher than overlay */
-                width: 280px;
-                height: calc(100vh - 65px);
-                overflow-y: auto;
+                position: fixed !important;
+                left: -100% !important;
+                top: 65px !important;
+                transition: left 0.3s ease, width 0.3s ease !important;
+                z-index: 1050 !important;
+                width: 280px !important;
+                height: calc(100vh - 65px) !important;
+                overflow-y: auto !important;
+                background: linear-gradient(135deg, #015c46, #023e30) !important;
+                display: block !important;
+                border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
             }
             .sidebar.show {
-                left: 0;
+                left: 0 !important;
+                display: block !important;
             }
             .main-content {
                 margin-left: 0 !important;
@@ -310,13 +503,37 @@
                 padding: 0.75rem !important;
             }
         }
+
+        /* Widget responsiveness improvements */
+        @media (max-width: 992px) {
+            .stat-card { padding: 0.75rem; }
+            .stat-card .stat-value { font-size: 1.5rem; }
+            .stat-card .stat-label { font-size: 0.9rem; }
+            .card-custom { padding: 1rem; }
+        }
+
+        @media (max-width: 768px) {
+            .d-grid.gap-2.d-md-flex .btn, .d-grid .btn { width: 100% !important; }
+            .hero-panel { padding: 1rem; }
+            .table-custom thead { display: none; }
+            .table-custom tbody tr { display: block; border-bottom: 1px solid #e2ede7; padding: 0.75rem 0; }
+            .table-custom tbody td { display: flex; justify-content: space-between; padding: 0.25rem 0; }
+        }
+
+        @media (max-width: 576px) {
+            .stat-card .stat-value { font-size: 1.2rem; }
+            .stat-card .stat-label { font-size: 0.85rem; }
+            .mobile-bottom-nav { display: block; }
+            .main-content { padding-bottom: 6rem; }
+        }
     </style>
 
     @stack('styles')
 </head>
 <body>
     @php
-        $toppsUnreadNotificationCount = auth()->user()->patientProfile()->exists() ? 2 : 3;
+        $authUser = auth()->user();
+        $role = $authUser?->role;
     @endphp
 
     <!-- Navbar -->
@@ -343,12 +560,6 @@
                             <i class="fas fa-user-cog me-2"></i> Account Settings
                         </a>
                     </li>
-                    <li>
-                        <a class="dropdown-item {{ request()->routeIs('notifications.index') ? 'active' : '' }}" href="{{ route('notifications.index') }}">
-                            <i class="fas fa-bell me-2"></i> Notifications
-                            <span class="badge bg-danger rounded-pill ms-2">{{ $toppsUnreadNotificationCount }}</span>
-                        </a>
-                    </li>
                     <li><hr class="dropdown-divider"></li>
                     <li>
                         <form method="POST" action="{{ route('logout') }}">
@@ -370,25 +581,15 @@
                 <div class="position-sticky pt-3">
                     <ul class="nav flex-column">
                         @auth
-                            @php
-                                $role = auth()->user()->role;
-                            @endphp
                             @if($role === 'admin')
                                 @include('partials.admin-sidebar')
-                            @elseif($role === 'staff')
-                                @include('partials.staff-sidebar')
+                            @elseif(in_array($role, ['receptionist', 'staff']))
+                                @include('partials.receptionist-sidebar')
                             @elseif($role === 'patient')
                                 @include('partials.patient-sidebar')
                             @endif
                         @endauth
 
-                        @unless($role === 'patient')
-                            <li class="nav-item mt-3">
-                                <a class="nav-link {{ request()->routeIs('notifications.index') ? 'active' : 'text-muted' }}" href="{{ route('notifications.index') }}">
-                                    <i class="fas fa-bell"></i> Notifications
-                                </a>
-                            </li>
-                        @endunless
                     </ul>
                 </div>
             </nav>
@@ -417,20 +618,24 @@
     <!-- Mobile Sidebar Overlay -->
     <div class="sidebar-overlay d-lg-none" id="sidebarOverlay"></div>
 
-    <!-- Mobile bottom nav -->
-    <nav class="mobile-bottom-nav d-lg-none d-print-none border-top" id="mobileBottomNav">
-        <div class="d-flex justify-content-around p-2">
-            <a href="#" class="mobile-nav-link text-center py-2 flex-fill text-muted" data-route="dashboard">
-                <i class="fas fa-tachometer-alt d-block mb-1"></i><small class="d-block">Dashboard</small>
-            </a>
-            <a href="#" class="mobile-nav-link text-center py-2 flex-fill text-muted" data-route="records">
-                <i class="fas fa-file-medical d-block mb-1"></i><small class="d-block">Records</small>
-            </a>
-            <a href="#" class="mobile-nav-link text-center py-2 flex-fill text-muted" data-route="appointments">
-                <i class="fas fa-calendar-check d-block mb-1"></i><small class="d-block">Appointments</small>
-            </a>
-        </div>
-    </nav>
+    @auth
+        @if($role === 'patient')
+            <!-- Mobile bottom nav for patient -->
+            <nav class="mobile-bottom-nav d-lg-none d-print-none border-top" id="mobileBottomNav">
+                <div class="d-flex justify-content-around p-2">
+                    <a href="{{ route('patient.dashboard') }}" class="mobile-nav-link text-center py-2 flex-fill {{ request()->routeIs('patient.dashboard') ? 'text-primary' : 'text-muted' }}">
+                        <i class="fas fa-tachometer-alt d-block mb-1"></i><small class="d-block">Dashboard</small>
+                    </a>
+                    <a href="{{ route('patient.records.index') }}" class="mobile-nav-link text-center py-2 flex-fill {{ request()->routeIs('patient.records.*') ? 'text-primary' : 'text-muted' }}">
+                        <i class="fas fa-file-medical d-block mb-1"></i><small class="d-block">Records</small>
+                    </a>
+                    <a href="{{ route('patient.appointments.index') }}" class="mobile-nav-link text-center py-2 flex-fill {{ request()->routeIs('patient.appointments.*') ? 'text-primary' : 'text-muted' }}">
+                        <i class="fas fa-calendar-check d-block mb-1"></i><small class="d-block">Appointments</small>
+                    </a>
+                </div>
+            </nav>
+        @endif
+    @endauth
 
     <!-- Footer -->
     <footer class="footer-custom">
@@ -455,48 +660,55 @@
                     .catch(err => console.warn('Service worker registration failed:', err));
             });
         }
+
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted || window.performance && window.performance.getEntriesByType) {
+                const navEntries = window.performance.getEntriesByType('navigation');
+                if (event.persisted || (navEntries.length && navEntries[0].type === 'back_forward')) {
+                    window.location.reload();
+                }
+            }
+        });
     </script>
     
     <script>
-        // Mobile sidebar toggle
-        document.getElementById('sidebarToggle')?.addEventListener('click', function() {
-            document.querySelector('.sidebar').classList.toggle('show');
-            document.getElementById('sidebarOverlay').style.display = 
-                document.querySelector('.sidebar').classList.contains('show') ? 'block' : 'none';
-        });
+        document.addEventListener('DOMContentLoaded', function () {
+            const sidebar = document.querySelector('.sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
 
-        // Close sidebar when clicking outside
-        document.getElementById('sidebarOverlay')?.addEventListener('click', function() {
-            document.querySelector('.sidebar').classList.remove('show');
-            this.style.display = 'none';
-        });
+            if (sidebarToggle && sidebar && sidebarOverlay) {
+                sidebarToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('show');
+                    sidebarOverlay.classList.toggle('show');
+                });
 
-        // Mobile bottom nav
-        function updateMobileNav() {
-            const path = window.location.pathname;
-            const nav = document.getElementById('mobileBottomNav');
-            if (!nav) return;
-            
-            const isDashboard = path.includes('dashboard') || path.endsWith('/');
-            const isSmallScreen = window.innerWidth < 992;
-            
-            nav.style.display = isSmallScreen ? 'block' : 'none';
-            
-            // Add padding-bottom to body when mobile nav is shown
-            document.body.style.paddingBottom = isSmallScreen ? '60px' : '0';
-        }
+                sidebarOverlay.addEventListener('click', function() {
+                    sidebar.classList.remove('show');
+                    sidebarOverlay.classList.remove('show');
+                });
 
-        // Initialize
-        updateMobileNav();
-        window.addEventListener('resize', updateMobileNav);
-        window.addEventListener('popstate', updateMobileNav);
+                // Close sidebar when a nav link is clicked
+                document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                    link.addEventListener('click', function() {
+                        sidebar.classList.remove('show');
+                        sidebarOverlay.classList.remove('show');
+                    });
+                });
+            }
 
-        // Touch-friendly enhancements
-        document.querySelectorAll('.sidebar .nav-link').forEach(link => {
-            link.addEventListener('touchstart', function() {
-                document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
-                this.classList.add('active');
-            });
+            function updateMobileNav() {
+                const nav = document.getElementById('mobileBottomNav');
+                if (!nav) return;
+
+                const isSmallScreen = window.innerWidth < 992;
+                nav.style.display = isSmallScreen ? 'block' : 'none';
+                document.body.style.paddingBottom = isSmallScreen ? '60px' : '0';
+            }
+
+            updateMobileNav();
+            window.addEventListener('resize', updateMobileNav);
+            window.addEventListener('popstate', updateMobileNav);
         });
     </script>
 

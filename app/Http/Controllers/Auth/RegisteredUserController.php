@@ -43,12 +43,13 @@ class RegisteredUserController extends Controller
             'phone' => $request->phone,
             'role' => 'patient',
             'password' => Hash::make($request->password),
+            'email_verified_at' => now(),
         ]);
 
         event(new Registered($user));
 
         Auth::login($user);
 
-        return redirect(route('patient.dashboard', absolute: false));
+        return redirect(route('dashboard', absolute: false));
     }
 }

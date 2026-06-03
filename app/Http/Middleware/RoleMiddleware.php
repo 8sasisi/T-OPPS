@@ -12,15 +12,17 @@ class RoleMiddleware
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle($request, Closure $next, $role)
+    public function handle($request, Closure $next, ...$roles)
     {
         if (!auth()->check()) {
-            return redirect()->route('landing');
+            return redirect()->route('login');
         }
 
-        if (auth()->user()->role !== $role) {
+        $userRole = auth()->user()->role;
+
+        if (! in_array($userRole, $roles, true)) {
             // Redirect to user's own dashboard instead of showing 403
-            return $this->redirectToUserDashboard(auth()->user()->role);
+            return $this->redirectToUserDashboard($userRole);
         }
 
         return $next($request);
@@ -33,7 +35,7 @@ class RoleMiddleware
     {
         return match ($role) {
             'admin' => redirect()->route('admin.dashboard'),
-            'staff' => redirect()->route('staff.dashboard'),
+            'receptionist', 'staff' => redirect()->route('receptionist.dashboard'),
             'patient' => redirect()->route('patient.dashboard'),
             default => redirect()->route('landing'),
         };

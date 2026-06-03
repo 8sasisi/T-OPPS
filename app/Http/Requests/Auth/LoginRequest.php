@@ -66,10 +66,27 @@ class LoginRequest extends FormRequest
 
         $fieldType = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'phone';
 
+        if ($fieldType === 'phone') {
+            $login = $this->normalizePhone($login);
+        }
+
         return [
             $fieldType => $login,
             'password' => $this->input('password'),
         ];
+    }
+
+    protected function normalizePhone(string $login): string
+    {
+        $clean = preg_replace('/\D+/', '', $login);
+
+        if (str_starts_with($clean, '0')) {
+            $clean = '255'.substr($clean, 1);
+        } elseif (strlen($clean) === 9) {
+            $clean = '255'.$clean;
+        }
+
+        return $clean;
     }
 
     /**

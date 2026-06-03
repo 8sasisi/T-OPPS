@@ -10,7 +10,7 @@
                     <p class="mb-0 opacity-75">Please provide accurate information to complete your pre-registration.</p>
                 </div>
                 <div class="card-body p-5" style="background-color: #ffffff;">
-                    <form action="{{ route('patient.register.store') }}" method="POST">
+                    <form action="{{ route('patient.profile.store') }}" method="POST">
                         @csrf
                         
                         <!-- 1. Patient Names -->

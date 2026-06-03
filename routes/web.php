@@ -7,6 +7,7 @@ use App\Http\Controllers\PatientMedicalRecordController;
 use App\Http\Controllers\VaccinationHistoryController;
 use App\Http\Controllers\HealthEducationController;
 use App\Http\Controllers\Patient\PatientProfileController;
+use App\Http\Controllers\Patient\RecordController;
 use Illuminate\Support\Facades\Route;
 
 // ── Public routes ───────────────────────────────────────────────────────────
@@ -37,13 +38,29 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:patient')
         ->name('patient.dashboard');
 
-    Route::get('/staff/dashboard',     [DashboardController::class, 'staff'])
-        ->middleware('role:staff')
-        ->name('staff.dashboard');
+    Route::get('/receptionist/dashboard', [DashboardController::class, 'receptionist'])
+        ->middleware('role:receptionist,staff')
+        ->name('receptionist.dashboard');
 
-    Route::get('/staff/patients',      [DashboardController::class, 'staffPatients'])
-        ->middleware('role:staff')
-        ->name('staff.patients.index');
+    Route::prefix('receptionist')
+        ->middleware('role:receptionist,staff')
+        ->name('receptionist.')
+        ->group(function () {
+            Route::get('/appointments', [DashboardController::class, 'receptionistAppointments'])
+                ->name('appointments');
+            Route::get('/queue', [DashboardController::class, 'receptionistQueue'])
+                ->name('queue');
+            Route::get('/pre-registrations', [DashboardController::class, 'receptionistPreRegistrations'])
+                ->name('pre-registrations');
+            Route::get('/reports', [DashboardController::class, 'receptionistReports'])
+                ->name('reports');
+            Route::get('/settings', [DashboardController::class, 'receptionistSettings'])
+                ->name('settings');
+        });
+
+    // Legacy path support for older links, no named route needed.
+    Route::redirect('/staff/dashboard', '/receptionist/dashboard', 301)
+        ->middleware('auth');
 
     Route::get('/admin/dashboard',     [DashboardController::class, 'admin'])
         ->middleware('role:admin')
@@ -83,7 +100,10 @@ Route::middleware('auth')->group(function () {
             Route::post('/',       [PatientProfileController::class, 'store'])
                 ->name('patient.profile.store');
         });
-
+    // ── Patient Records Overview ─────────────────────────────────────────────
+    Route::get('patient/records', [RecordController::class, 'index'])
+        ->middleware('role:patient')
+        ->name('patient.records.index');
     // ── Medical Records ──────────────────────────────────────────────────────
     Route::get('patient/medical-records',                   [PatientMedicalRecordController::class, 'index'])
         ->middleware('role:patient')
@@ -116,16 +136,21 @@ Route::middleware('auth')->group(function () {
         ->name('patient.education.index');
 });
 
-// ── Default /dashboard redirect (authenticated + verified) ───────────────────
+// ── Default /dashboard redirect ───────────────────────────────────────────────
 Route::get('/dashboard', function () {
     $user = auth()->user();
-    return match ($user?->role) {
-        'admin'   => redirect()->route('admin.dashboard'),
-        'staff'   => redirect()->route('staff.dashboard'),
+    
+    if (! $user) {
+        return redirect()->route('login');
+    }
+    
+    return match ($user->role ?? 'patient') {
+        'admin' => redirect()->route('admin.dashboard'),
+        'receptionist', 'staff' => redirect()->route('receptionist.dashboard'),
         'patient' => redirect()->route('patient.dashboard'),
-        default   => redirect()->route('patient.dashboard'),
+        default => redirect()->route('landing'),
     };
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->middleware(['auth'])->name('dashboard');
 
 // ── Auth routes ──────────────────────────────────────────────────────────────
 require __DIR__.'/auth.php';

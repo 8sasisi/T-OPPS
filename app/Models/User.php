@@ -80,13 +80,36 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
+    public function isReceptionist()
+    {
+        return $this->role === 'receptionist';
+    }
+
     public function isStaff()
     {
-        return $this->role === 'staff';
+        return $this->isReceptionist();
     }
 
     public function isPatient()
     {
         return $this->role === 'patient';
+    }
+
+    public function setPhoneAttribute(string $value): void
+    {
+        $this->attributes['phone'] = $this->normalizePhone($value);
+    }
+
+    protected function normalizePhone(string $value): string
+    {
+        $clean = preg_replace('/\D+/', '', $value);
+
+        if (str_starts_with($clean, '0')) {
+            $clean = '255'.substr($clean, 1);
+        } elseif (strlen($clean) === 9) {
+            $clean = '255'.$clean;
+        }
+
+        return $clean;
     }
 }

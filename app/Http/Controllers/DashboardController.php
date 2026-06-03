@@ -16,14 +16,16 @@ class DashboardController extends Controller
         return view('dashboard.patient', compact('user', 'patient'));
     }
 
-    public function staff()
+    protected function buildReceptionistDashboard()
     {
         $user = auth()->user();
 
-        $appointments = Appointment::with('user')
-            ->orderBy('preferred_date', 'asc')
+        $allAppointments = Appointment::with('user')->get();
+        $todayDate = now()->format('Y-m-d');
+        $todayAppointments = $allAppointments
+            ->filter(fn (Appointment $appointment) => $appointment->preferred_date === $todayDate)
+            ->sortBy('preferred_time')
             ->take(8)
-            ->get()
             ->map(function (Appointment $appointment) {
                 return [
                     'time' => $appointment->preferred_time ?: 'TBA',
@@ -41,6 +43,10 @@ class DashboardController extends Controller
                 ];
             });
 
+        $checkedInCount = $todayAppointments->where('status', 'Confirmed')->count();
+        $waitingCount = $todayAppointments->where('status', 'Waiting')->count();
+        $todayAppointmentCount = $todayAppointments->count();
+
         $patients = User::with('patient')
             ->where('role', 'patient')
             ->latest('created_at')
@@ -51,6 +57,31 @@ class DashboardController extends Controller
             ->latest()
             ->take(5)
             ->get();
+
+        $pendingPreRegistrationCount = $pendingProfiles->count();
+
+        $queue = $allAppointments
+            ->whereIn('status', ['waiting', 'confirmed', 'pending'])
+            ->sortBy('preferred_time')
+            ->take(5)
+            ->values()
+            ->map(function (Appointment $appointment, $index) {
+                $type = 'BOOK';
+                if (str_contains(strtolower($appointment->service_type ?? ''), 'emerg')) {
+                    $type = 'EMERG';
+                } elseif (strtolower($appointment->status ?? '') === 'waiting') {
+                    $type = 'WALK';
+                }
+
+                return [
+                    'number' => $index + 1,
+                    'type' => $type,
+                    'patient' => $appointment->user?->name ?? 'Unknown',
+                    'status' => ucfirst($appointment->status ?: 'Waiting'),
+                ];
+            });
+
+        $appointments = $todayAppointments;
 
         $recordTotals = MedicalRecord::selectRaw('type, count(*) as total')
             ->groupBy('type')
@@ -86,14 +117,49 @@ class DashboardController extends Controller
             ]);
         });
 
-        return view('dashboard.staff', compact(
+        return view('dashboard.receptionist', compact(
             'user',
             'appointments',
             'patients',
             'pendingProfiles',
+            'queue',
             'recordTotals',
-            'activities'
+            'activities',
+            'checkedInCount',
+            'waitingCount',
+            'todayAppointmentCount',
+            'pendingPreRegistrationCount'
         ));
+    }
+
+    public function receptionist()
+    {
+        return $this->buildReceptionistDashboard();
+    }
+
+    public function receptionistAppointments()
+    {
+        return view('receptionist.appointments', ['user' => auth()->user()]);
+    }
+
+    public function receptionistQueue()
+    {
+        return view('receptionist.queue', ['user' => auth()->user()]);
+    }
+
+    public function receptionistPreRegistrations()
+    {
+        return view('receptionist.pre-registrations', ['user' => auth()->user()]);
+    }
+
+    public function receptionistReports()
+    {
+        return view('receptionist.reports', ['user' => auth()->user()]);
+    }
+
+    public function receptionistSettings()
+    {
+        return view('receptionist.settings', ['user' => auth()->user()]);
     }
 
     public function admin()
@@ -101,7 +167,7 @@ class DashboardController extends Controller
         $stats = [
             'total_users' => User::count(),
             'total_patients' => User::where('role', 'patient')->count(),
-            'total_staff' => User::where('role', 'staff')->count(),
+            'total_receptionists' => User::where('role', 'receptionist')->count(),
         ];
         return view('dashboard.admin', compact('stats'));
     }

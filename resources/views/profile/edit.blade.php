@@ -168,7 +168,8 @@
 @php
     $dashboardRoute = match ($user->role) {
         'admin' => route('admin.dashboard'),
-        'staff' => route('staff.dashboard'),
+        'receptionist' => route('receptionist.dashboard'),
+        'staff' => route('receptionist.dashboard'),
         default => route('patient.dashboard'),
     };
 

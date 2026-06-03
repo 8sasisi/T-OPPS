@@ -10,10 +10,14 @@ class PatientMedicalRecordController extends Controller
 {
     public function index(Request $request): Renderable
     {
-        $records = MedicalRecord::with('staff')
-            ->where('user_id', auth()->id())
-            ->orderBy('created_at', 'desc')
-            ->paginate(10);
+        $recordsQuery = MedicalRecord::with('staff')
+            ->where('user_id', auth()->id());
+
+        if ($category = $request->query('category')) {
+            $recordsQuery->where('type', $category);
+        }
+
+        $records = $recordsQuery->orderBy('created_at', 'desc')->paginate(10);
 
         return view('patient.medical-records.index', compact('records'));
     }
