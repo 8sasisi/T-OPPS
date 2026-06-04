@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Patient;
 
 use App\Http\Controllers\Controller;
 use App\Models\Appointment;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -64,8 +65,8 @@ class AppointmentController extends Controller
         ]);
         $appointment->user_id = Auth::id();
         $appointment->status = 'pending';
-        
-        $appointment->save();
+
+        $this->saveWithUniqueQueueNumber($appointment);
 
         return redirect()->route('patient.appointments.index')
             ->with('success', 'Appointment request submitted! Your appointment ID is ' . $appointment->queue_number);
@@ -96,5 +97,27 @@ class AppointmentController extends Controller
 
         return redirect()->route('patient.appointments.index')
             ->with('success', 'Appointment cancelled successfully.');
+    }
+
+    private function saveWithUniqueQueueNumber(Appointment $appointment): void
+    {
+        for ($attempt = 0; $attempt < 5; $attempt++) {
+            try {
+                $appointment->queue_number = Appointment::generateQueueNumber();
+                $appointment->save();
+
+                return;
+            } catch (QueryException $exception) {
+                if (! $this->isDuplicateQueueNumberException($exception) || $attempt === 4) {
+                    throw $exception;
+                }
+            }
+        }
+    }
+
+    private function isDuplicateQueueNumberException(QueryException $exception): bool
+    {
+        return ($exception->errorInfo[1] ?? null) === 1062
+            && str_contains($exception->getMessage(), 'appointments_queue_number_unique');
     }
 }

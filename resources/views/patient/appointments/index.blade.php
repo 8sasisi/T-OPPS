@@ -6,12 +6,6 @@
 <div class="container-fluid px-4 py-3">
     <h1 class="h4 h-md-3 mb-4">My Appointments</h1>
     
-    @if (session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
-    
     @if (session('error'))
         <div class="alert alert-danger">
             {{ session('error') }}
@@ -77,9 +71,9 @@
                             </td>
                             <td class="text-end">
                                 @if ($appointment->status === 'pending')
-                                    <a href="#" class="btn btn-sm btn-outline-primary me-1">
+                                    {{-- <a href="#" class="btn btn-sm btn-outline-primary me-1">
                                         <i class="fas fa-edit"></i> Edit
-                                    </a>
+                                    </a> --}}
                                     <form action="{{ route('patient.appointments.destroy', $appointment->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to cancel this appointment?');" style="display: inline;">
                                         @csrf
                                         @method('DELETE')
