@@ -14,6 +14,12 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
+            'session.stability' => \App\Http\Middleware\SessionStabilityMiddleware::class,
+        ]);
+
+        // Apply session stability middleware globally
+        $middleware->web(append: [
+            \App\Http\Middleware\SessionStabilityMiddleware::class,
         ]);
 
         // Store the intended URL so redirect()->intended() works after login

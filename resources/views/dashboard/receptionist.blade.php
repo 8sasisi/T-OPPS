@@ -47,15 +47,34 @@
             </div>
             <div class="topps-list">
                 @forelse($queue as $item)
-                    <div>
-                        <strong>{{ $item['patient'] }}</strong>
-<span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{ $item['type'] }} | {{ $item['status'] }}">
-                              {{ $item['type'] }} | {{ $item['status'] }}
-                          </span>
-                    </div>
-                @empty
-                    <div class="topps-muted py-2">No patients currently in queue.</div>
-                @endforelse
+                   <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid #eee;">
+                       <div style="
+                           min-width: 2.5rem;
+                           width: 2.5rem;
+                           height: 2.5rem;
+                           border-radius: 50%;
+                           background: linear-gradient(135deg, #016a4e, #00897b);
+                           display: flex;
+                           align-items: center;
+                           justify-content: center;
+                           color: white;
+                           font-weight: 700;
+                           font-size: 1rem;
+                           box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+                       ">
+                           {{ strtoupper(substr($item['patient'], 0, 1)) }}
+                       </div>
+                       <div style="flex: 1; min-width: 0;">
+                           <div style="font-weight: 600; font-size: 0.9rem; color: #016a4e;">{{ $item['number'] }}. {{ $item['type'] }}</div>
+                           <strong style="display: block; font-size: 0.95rem;">{{ $item['patient'] }}</strong>
+                           <span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.8rem; color: #999;">
+                               {{ $item['status'] }}
+                           </span>
+                       </div>
+                   </div>
+               @empty
+                   <div class="topps-muted py-2">No patients currently in queue.</div>
+               @endforelse
             </div>
         </section>
 

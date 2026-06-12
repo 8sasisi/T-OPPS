@@ -30,14 +30,34 @@
     <section class="topps-panel">
         <div class="table-responsive">
             <table class="table topps-table">
-                <thead><tr><th>Type</th><th>Patient</th><th>Status</th><th>Action</th></tr></thead>
+                <thead><tr><th>#</th><th>Type</th><th>Patient</th><th>Status</th><th>Action</th></tr></thead>
 <tbody id="queueRows">
                      @php $counter = 1; @endphp
                      @foreach($queue as $row)
                          <tr>
                              <td data-label="#">{{ $counter++ }}</td>
                              <td data-label="Type">{{ $row['type'] }}</td>
-                             <td data-label="Patient" class="queue-patient">{{ $row['patient'] }}</td>
+                             <td data-label="Patient" class="queue-patient">
+                                 <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                     <div style="
+                                         width: 2.5rem;
+                                         height: 2.5rem;
+                                         border-radius: 50%;
+                                         background: linear-gradient(135deg, #016a4e, #00897b);
+                                         display: flex;
+                                         align-items: center;
+                                         justify-content: center;
+                                         color: white;
+                                         font-weight: 700;
+                                         font-size: 1rem;
+                                         box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+                                         flex-shrink: 0;
+                                     ">
+                                         {{ strtoupper(substr($row['patient'], 0, 1)) }}
+                                     </div>
+                                     <span>{{ $row['patient'] }}</span>
+                                 </div>
+                             </td>
                              <td data-label="Status"><span class="topps-status {{ $statusClass($row['status']) }}">{{ $row['status'] }}</span></td>
                              <td data-label="Action"><button type="button" class="topps-btn topps-btn-soft" onclick="alert('Check-in selected')">Check-in</button></td>
                          </tr>

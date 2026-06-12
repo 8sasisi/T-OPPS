@@ -19,24 +19,9 @@
         <i class="fas fa-chart-line"></i> Reports
     </a>
 </li>
-<li class="nav-item px-2 pt-3 pb-2">
-    <div class="dropdown">
-        <button class="btn user-dropdown-btn dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
-            <i class="fas fa-user-circle me-1"></i> {{ Auth::user()->name }}
-        </button>
-        <ul class="dropdown-menu dropdown-menu-end shadow-sm w-100">
-            <li><a class="dropdown-item" href="{{ route('profile.edit') }}">
-                <i class="fas fa-user-cog me-2"></i>Account Settings
-            </a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li>
-                <form method="POST" action="{{ route('logout') }}" class="m-0">
-                    @csrf
-                    <button type="submit" class="dropdown-item text-danger">
-                        <i class="fas fa-sign-out-alt me-2"></i>Logout
-                    </button>
-                </form>
-            </li>
-        </ul>
+<li class="nav-item px-2 pt-3 border-top" style="border-color: rgba(255,255,255,0.1) !important; margin-top: auto;">
+    <div class="small fw-bold" style="color:#ffcd3c;">
+        <i class="fas fa-shield-halved me-1"></i>AES-256 | TLS 1.3
     </div>
 </li>
+

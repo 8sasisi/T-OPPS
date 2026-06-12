@@ -16,6 +16,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Avatar Styles -->
+    <link rel="stylesheet" href="{{ asset('css/avatar.css') }}">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <meta name="theme-color" content="#016a4e">
     <link rel="apple-touch-icon" href="{{ asset('icons/icon-192.png') }}">
@@ -549,10 +551,10 @@
                 <i class="fas fa-hospital-user"></i> T-OPPS
             </a>
 
-            <!-- User Dropdown -->
-            <div class="dropdown">
-                <button class="btn user-dropdown-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
-                    <i class="fas fa-user-circle me-1"></i> {{ Auth::user()->name }}
+            <!-- User Dropdown with Avatar -->
+            <div class="dropdown ms-auto">
+               <button class="btn dropdown-toggle p-0 border-0" type="button" data-bs-toggle="dropdown" style="background: none;" title="{{ Auth::user()->name }}" data-bs-placement="bottom" role="tooltip">
+                    <x-avatar size="md" />
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
                     <li>
@@ -709,8 +711,17 @@
             updateMobileNav();
             window.addEventListener('resize', updateMobileNav);
             window.addEventListener('popstate', updateMobileNav);
+
+            // Initialize Bootstrap Tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
         });
     </script>
+
+    <!-- Session Manager - Ensures session stability across browser refresh -->
+    <script src="{{ asset('js/session-manager.js') }}" defer></script>
 
     @stack('scripts')
 </body>
