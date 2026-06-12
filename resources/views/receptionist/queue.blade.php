@@ -6,18 +6,15 @@
 
 @section('content')
 @php
-    $queue = [
-        ['no' => 1, 'type' => 'EMERG', 'patient' => 'Asha Mhando', 'status' => 'Waiting'],
-        ['no' => 2, 'type' => 'BOOK', 'patient' => 'James Wilson', 'status' => 'In Progress'],
-        ['no' => 3, 'type' => 'BOOK', 'patient' => 'Neema Baraka', 'status' => 'Waiting'],
-        ['no' => 4, 'type' => 'BOOK', 'patient' => 'Peter Lucas', 'status' => 'Completed'],
-    ];
     $statusClass = fn ($status) => match ($status) {
-        'In Progress' => 'progress',
-        'Completed' => 'completed',
-        default => 'waiting',
+        'Pending'   => 'text-warning',   // Add this case
+        'Confirmed' => 'text-success',
+        'Cancelled' => 'text-danger',
+        'Completed' => 'text-primary',
+        default     => 'text-secondary', // Always provide a default case
     };
 @endphp
+
 
 <div class="topps-page container-fluid px-3 px-xl-4 py-3">
     @include('receptionist.partials.topbar', ['title' => 'Queue Management | Muhimbili National Hospital'])
@@ -33,18 +30,19 @@
     <section class="topps-panel">
         <div class="table-responsive">
             <table class="table topps-table">
-                <thead><tr><th>#</th><th>Type</th><th>Patient</th><th>Status</th><th>Action</th></tr></thead>
-                <tbody id="queueRows">
-                    @foreach($queue as $row)
-                        <tr>
-                            <td data-label="#">#{{ $row['no'] }}</td>
-                            <td data-label="Type">{{ $row['type'] }}</td>
-                            <td data-label="Patient" class="queue-patient">{{ $row['patient'] }}</td>
-                            <td data-label="Status"><span class="topps-status {{ $statusClass($row['status']) }}">{{ $row['status'] }}</span></td>
-                            <td data-label="Action"><button type="button" class="topps-btn topps-btn-soft" onclick="alert('Check-in selected')">Check-in</button></td>
-                        </tr>
-                    @endforeach
-                </tbody>
+                <thead><tr><th>Type</th><th>Patient</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="queueRows">
+                     @php $counter = 1; @endphp
+                     @foreach($queue as $row)
+                         <tr>
+                             <td data-label="#">{{ $counter++ }}</td>
+                             <td data-label="Type">{{ $row['type'] }}</td>
+                             <td data-label="Patient" class="queue-patient">{{ $row['patient'] }}</td>
+                             <td data-label="Status"><span class="topps-status {{ $statusClass($row['status']) }}">{{ $row['status'] }}</span></td>
+                             <td data-label="Action"><button type="button" class="topps-btn topps-btn-soft" onclick="alert('Check-in selected')">Check-in</button></td>
+                         </tr>
+                     @endforeach
+                 </tbody>
             </table>
         </div>
     </section>

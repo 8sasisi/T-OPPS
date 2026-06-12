@@ -1,18 +1,27 @@
 @extends('layouts.app')
 
+@php use App\Models\Appointment; @endphp
+
 @section('title', 'Receptionist Appointments')
 
 @include('receptionist.partials.styles')
 
 @section('content')
 @php
-    $appointments = [
-        ['time' => '08:30', 'patient' => 'James Wilson', 'service' => 'Cardiology', 'status' => 'Waiting'],
-        ['time' => '09:00', 'patient' => 'Mary Joseph', 'service' => 'General Medicine', 'status' => 'In Progress'],
-        ['time' => '09:30', 'patient' => 'Peter Lucas', 'service' => 'Dental', 'status' => 'Completed'],
-        ['time' => '10:00', 'patient' => 'Asha Mhando', 'service' => 'Emergency', 'status' => 'Cancelled'],
-        ['time' => '10:30', 'patient' => 'Neema Baraka', 'service' => 'General Medicine', 'status' => 'Waiting'],
-    ];
+    $user = auth()->user();
+    $todayDate = now()->format('Y-m-d');
+    $appointments = Appointment::with('user')
+        ->whereDate('preferred_date', $todayDate)
+        ->orderBy('preferred_time')
+        ->get()
+        ->map(function (Appointment $appointment) {
+            return [
+                'time' => $appointment->preferred_time ?: 'TBA',
+                'patient' => $appointment->user?->name ?? 'Unknown',
+                'service' => $appointment->service_type ? ucwords(str_replace(['_', '-'], ' ', $appointment->service_type)) : 'General Service',
+                'status' => ucfirst($appointment->status ?: 'Pending'),
+            ];
+        });
     $statusClass = fn ($status) => match ($status) {
         'In Progress' => 'progress',
         'Completed' => 'completed',
@@ -51,20 +60,20 @@
     </section>
 
     <section class="topps-panel">
-        <div class="topps-panel-head">
-            <h2>Today's Appointments</h2>
-            <span class="topps-badge">45 booked</span>
-        </div>
+<div class="topps-panel-head">
+    <h2>Today's Appointments</h2>
+    <span class="topps-badge">{{ $appointments->count() }} booked</span>
+</div>
         <div class="table-responsive">
             <table class="table topps-table">
                 <thead><tr><th>Time</th><th>Patient</th><th>Service</th><th>Status</th><th>Action</th></tr></thead>
                 <tbody id="appointmentRows">
                     @foreach($appointments as $appointment)
                         <tr data-search="{{ strtolower($appointment['patient'].' '.$appointment['service']) }}" data-status="{{ strtolower($appointment['status']) }}">
-                            <td data-label="Time">{{ $appointment['time'] }}</td>
-                            <td data-label="Patient">{{ $appointment['patient'] }}</td>
-                            <td data-label="Service">{{ $appointment['service'] }}</td>
-                            <td data-label="Status"><span class="topps-status {{ $statusClass($appointment['status']) }}">{{ $appointment['status'] }}</span></td>
+<td data-label="Time">{{ $appointment['time'] }}</td>
+<td data-label="Patient"><span style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ $appointment['patient'] }}</span></td>
+<td data-label="Service"><span style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ $appointment['service'] }}</span></td>
+<td data-label="Status"><span class="topps-status {{ $statusClass($appointment['status']) }}">{{ $appointment['status'] }}</span></td>
                             <td data-label="Action" class="topps-action-cell"><button type="button" class="topps-btn topps-btn-soft" onclick="alert('Appointment opened')">View</button></td>
                         </tr>
                     @endforeach

@@ -10,32 +10,32 @@
 
     <div class="row g-3 mb-3">
         <div class="col-12 col-md-6 col-xl-3">
-            <div class="topps-stat-card">
-                <div class="topps-muted">Checked-in Today</div>
-                <strong>24</strong>
-                <span>+8 from yesterday</span>
-            </div>
+<div class="topps-stat-card">
+                 <div class="topps-muted">Checked-in Today</div>
+                 <strong>{{ $checkedInCount ?? 0 }}</strong>
+                 <span>+{{ $checkedInCountChange ?? 0 }} from yesterday</span>
+             </div>
         </div>
         <div class="col-12 col-md-6 col-xl-3">
-            <div class="topps-stat-card">
-                <div class="topps-muted">Waiting Queue</div>
-                <strong>12</strong>
-                <span>Avg wait: 25 min</span>
-            </div>
+<div class="topps-stat-card">
+                 <div class="topps-muted">Waiting Queue</div>
+                 <strong>{{ $waitingCount ?? 0 }}</strong>
+                 <span>Avg wait: {{ $avgWaitTime ?? 0 }} min</span>
+             </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3 ">
+<div class="topps-stat-card">
+                 <div class="topps-muted">Appointments</div>
+                 <strong>{{ $todayAppointmentCount ?? 0 }}</strong>
+                 <span>{{ $urgentReviews ?? 0 }} urgent reviews</span>
+             </div>
         </div>
         <div class="col-12 col-md-6 col-xl-3">
-            <div class="topps-stat-card">
-                <div class="topps-muted">Appointments</div>
-                <strong>45</strong>
-                <span>5 urgent reviews</span>
-            </div>
-        </div>
-        <div class="col-12 col-md-6 col-xl-3">
-            <div class="topps-stat-card">
-                <div class="topps-muted">Pending Pre-regs</div>
-                <strong>18</strong>
-                <span>Need review</span>
-            </div>
+<div class="topps-stat-card">
+                 <div class="topps-muted">Pending Pre-regs</div>
+                 <strong>{{ $pendingPreRegistrationCount ?? 0 }}</strong>
+                 <span>Need review</span>
+             </div>
         </div>
     </div>
 
@@ -46,9 +46,16 @@
                 <a class="topps-btn topps-btn-soft" href="{{ route('receptionist.queue') }}">Open Queue</a>
             </div>
             <div class="topps-list">
-                <div><strong>Asha Mhando</strong><span>Emergency | Waiting</span></div>
-                <div><strong>James Wilson</strong><span>Booked | In progress</span></div>
-                <div><strong>Neema Baraka</strong><span>General medicine | Waiting</span></div>
+                @forelse($queue as $item)
+                    <div>
+                        <strong>{{ $item['patient'] }}</strong>
+<span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{ $item['type'] }} | {{ $item['status'] }}">
+                              {{ $item['type'] }} | {{ $item['status'] }}
+                          </span>
+                    </div>
+                @empty
+                    <div class="topps-muted py-2">No patients currently in queue.</div>
+                @endforelse
             </div>
         </section>
 
@@ -57,27 +64,27 @@
                 <h2>Today Snapshot</h2>
                 <a class="topps-btn topps-btn-soft" href="{{ route('receptionist.reports') }}">View Reports</a>
             </div>
-            <div class="topps-summary-grid">
-                <div>Completed<strong>12</strong></div>
-                <div>In Progress<strong>8</strong></div>
-                <div>Cancelled<strong>3</strong></div>
-                <div>Booked<strong>45</strong></div>
-                <div>Pre-regs<strong>18</strong></div>
-            </div>
+<div class="topps-summary-grid">
+                 <div>Completed<strong>{{ $completedCount ?? 0 }}</strong></div>
+                 <div>In Progress<strong>{{ $inProgressCount ?? 0 }}</strong></div>
+                 <div>Cancelled<strong>{{ $cancelledCount ?? 0 }}</strong></div>
+                 <div>Booked<strong>{{ $bookedCount ?? 0 }}</strong></div>
+                 <div>Pre-regs<strong>{{ $pendingPreRegistrationCount ?? 0 }}</strong></div>
+             </div>
         </section>
     </div>
 
     <section class="topps-panel">
-        <div class="topps-panel-head">
-            <h2>Facility Status</h2>
-            <span class="topps-badge">75% capacity</span>
-        </div>
+<div class="topps-panel-head">
+             <h2>Facility Status</h2>
+             <span class="topps-badge">{{ $patientCount > 0 && $patientCapacity > 0 ? round(($patientCount / $patientCapacity) * 100) : 0 }}% capacity</span>
+         </div>
         <div class="topps-capacity-track mb-2"><span class="topps-capacity-fill"></span></div>
         <div class="row g-3">
-            <div class="col-12 col-sm-6 col-lg-3"><strong>45/60</strong><div class="topps-muted">Patients</div></div>
-            <div class="col-12 col-sm-6 col-lg-3"><strong>4</strong><div class="topps-muted">Doctors</div></div>
-            <div class="col-12 col-sm-6 col-lg-3"><strong>8</strong><div class="topps-muted">Nurses</div></div>
-            <div class="col-12 col-sm-6 col-lg-3"><strong>08:00-20:00</strong><div class="topps-muted">Hours</div></div>
+<div class="col-12 col-sm-6 col-lg-3"><strong>{{ $patientCount ?? 0 }}/{{ $patientCapacity ?? 60 }}</strong><div class="topps-muted">Patients</div></div>
+             <div class="col-12 col-sm-6 col-lg-3"><strong>{{ $doctorsCount ?? 0 }}</strong><div class="topps-muted">Doctors</div></div>
+             <div class="col-12 col-sm-6 col-lg-3"><strong>{{ $nursesCount ?? 0 }}</strong><div class="topps-muted">Nurses</div></div>
+             <div class="col-12 col-sm-6 col-lg-3"><strong>08:00-20:00</strong><div class="topps-muted">Hours</div></div>
         </div>
     </section>
 </div>

@@ -117,6 +117,24 @@ class DashboardController extends Controller
             ]);
         });
 
+        // Additional variables for the view
+        $checkedInTodayChange = 0; // We don't have yesterday's data
+        $avgWaitTime = 0; // We don't have wait time data
+        $urgentReviews = 0; // We don't have urgent reviews data
+
+        // Breakdown of today's appointments by status for the Today Snapshot section
+        $completedCount = $todayAppointments->where('status', 'completed')->count();
+        $inProgressCount = $todayAppointments->where('status', 'in progress')->count();
+        $cancelledCount = $todayAppointments->where('status', 'cancelled')->count();
+        $bookedCount = $todayAppointments->where('status', 'booked')->count();
+        // Note: $pendingPreRegistrationCount is already set above
+
+        // Facility Status data
+        $patientCount = User::where('role', 'patient')->count();
+        $patientCapacity = 60; // Default capacity, should be made configurable
+        $doctorsCount = User::where('role', 'doctor')->count();
+        $nursesCount = User::where('role', 'nurse')->count();
+
         return view('dashboard.receptionist', compact(
             'user',
             'appointments',
@@ -128,7 +146,18 @@ class DashboardController extends Controller
             'checkedInCount',
             'waitingCount',
             'todayAppointmentCount',
-            'pendingPreRegistrationCount'
+            'pendingPreRegistrationCount',
+            'checkedInTodayChange',
+            'avgWaitTime',
+            'urgentReviews',
+            'completedCount',
+            'inProgressCount',
+            'cancelledCount',
+            'bookedCount',
+            'patientCount',
+            'patientCapacity',
+            'doctorsCount',
+            'nursesCount'
         ));
     }
 
@@ -144,7 +173,31 @@ class DashboardController extends Controller
 
     public function receptionistQueue()
     {
-        return view('receptionist.queue', ['user' => auth()->user()]);
+        $user = auth()->user();
+        $allAppointments = Appointment::with('user')->get();
+
+        $queue = $allAppointments
+            ->whereIn('status', ['waiting', 'confirmed', 'pending'])
+            ->sortBy('preferred_time')
+            ->take(5)
+            ->values()
+            ->map(function (Appointment $appointment, $index) {
+                $type = 'BOOK';
+                if (str_contains(strtolower($appointment->service_type ?? ''), 'emerg')) {
+                    $type = 'EMERG';
+                } elseif (strtolower($appointment->status ?? '') === 'waiting') {
+                    $type = 'WALK';
+                }
+
+                return [
+                    'number' => $index + 1,
+                    'type' => $type,
+                    'patient' => $appointment->user?->name ?? 'Unknown',
+                    'status' => ucfirst($appointment->status ?: 'Waiting'),
+                ];
+            });
+
+        return view('receptionist.queue', compact('user', 'queue'));
     }
 
     public function receptionistPreRegistrations()
