@@ -52,5 +52,8 @@ class DatabaseSeeder extends Seeder
 
         // Seed healthcare facilities (regions + hospitals in Tanzania)
         $this->call(FacilitiesSeeder::class);
+
+        // Seed health education content for patient/receptionist workflows
+        $this->call(HealthEducationContentSeeder::class);
     }
 }

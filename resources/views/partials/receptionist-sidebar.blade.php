@@ -46,6 +46,11 @@
     </a>
 </li>
 <li class="nav-item">
+    <a class="nav-link {{ request()->routeIs('receptionist.health-education.*') ? 'active' : '' }}" href="{{ route('receptionist.health-education.index') }}">
+        <i class="fas fa-book-medical"></i> Health Education
+    </a>
+</li>
+<li class="nav-item">
     <a class="nav-link {{ request()->routeIs('receptionist.reports') ? 'active' : '' }}" href="{{ route('receptionist.reports') }}">
         <i class="fas fa-chart-line"></i> Reports
     </a>

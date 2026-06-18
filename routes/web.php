@@ -10,17 +10,17 @@ use App\Http\Controllers\Patient\PatientProfileController;
 use App\Http\Controllers\Patient\RecordController;
 use Illuminate\Support\Facades\Route;
 
-// ── Public routes ───────────────────────────────────────────────────────────
+// â”€â”€ Public routes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 Route::get('/', function () {
     return view('landing.index');
 })->name('landing');
 
-// ── Authenticated routes ─────────────────────────────────────────────────────
+// â”€â”€ Authenticated routes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 Route::middleware('auth')->group(function () {
 
-    // ── Profile ──────────────────────────────────────────────────────────────
+    // â”€â”€ Profile â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     Route::get('/profile',                        [ProfileController::class, 'edit'])
         ->name('profile.edit');
 
@@ -33,7 +33,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/notifications',                  [NotificationController::class, 'index'])
         ->name('notifications.index');
 
-    // ── Role-based dashboards ────────────────────────────────────────────────
+    // â”€â”€ Role-based dashboards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     Route::get('/patient/dashboard',   [DashboardController::class, 'patient'])
         ->middleware('role:patient')
         ->name('patient.dashboard');
@@ -66,7 +66,23 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:admin')
         ->name('admin.dashboard');
 
-    // ── Patient appointment routes ───────────────────────────────────────────
+    Route::prefix('receptionist/health-education')
+        ->middleware('role:receptionist,staff')
+        ->name('receptionist.health-education.')
+        ->group(function () {
+            Route::get('/', [HealthEducationController::class, 'manage'])
+                ->name('index');
+            Route::post('/', [HealthEducationController::class, 'store'])
+                ->name('store');
+            Route::get('/{healthEducationContent}/edit', [HealthEducationController::class, 'edit'])
+                ->name('edit');
+            Route::put('/{healthEducationContent}', [HealthEducationController::class, 'update'])
+                ->name('update');
+            Route::delete('/{healthEducationContent}', [HealthEducationController::class, 'destroy'])
+                ->name('destroy');
+        });
+
+    // â”€â”€ Patient appointment routes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     Route::prefix('patient/appointments')
         ->middleware('role:patient')
         ->group(function () {
@@ -81,7 +97,7 @@ Route::middleware('auth')->group(function () {
                 ->name('patient.appointments.destroy');
         });
 
-    // ── Facilities search API (used by booking form) ───────────────────────
+    // â”€â”€ Facilities search API (used by booking form) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     Route::prefix('api/facilities')
         ->middleware('auth')
         ->group(function () {
@@ -91,7 +107,7 @@ Route::middleware('auth')->group(function () {
                 ->name('facilities.regions');
         });
 
-    // ── Patient Profile (Pre-Registration) ───────────────────────────────────
+    // â”€â”€ Patient Profile (Pre-Registration) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     Route::prefix('patient/profile')
         ->middleware('role:patient')
         ->group(function () {
@@ -100,11 +116,11 @@ Route::middleware('auth')->group(function () {
             Route::post('/',       [PatientProfileController::class, 'store'])
                 ->name('patient.profile.store');
         });
-    // ── Patient Records Overview ─────────────────────────────────────────────
+    // â”€â”€ Patient Records Overview â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     Route::get('patient/records', [RecordController::class, 'index'])
         ->middleware('role:patient')
         ->name('patient.records.index');
-    // ── Medical Records ──────────────────────────────────────────────────────
+    // â”€â”€ Medical Records â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     Route::get('patient/medical-records',                   [PatientMedicalRecordController::class, 'index'])
         ->middleware('role:patient')
         ->name('patient.medical-records.index');
@@ -121,7 +137,7 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:patient')
         ->name('patient.medical-records.show');
 
-    // ── Vaccination History ──────────────────────────────────────────────────
+    // â”€â”€ Vaccination History â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     Route::get('patient/vaccinations',                       [VaccinationHistoryController::class, 'index'])
         ->middleware('role:patient')
         ->name('patient.vaccinations.index');
@@ -130,13 +146,13 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:patient')
         ->name('patient.vaccinations.show');
 
-    // ── Health Education ─────────────────────────────────────────────────────
+    // â”€â”€ Health Education â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     Route::get('patient/health-education',  [HealthEducationController::class, 'index'])
         ->middleware('role:patient')
         ->name('patient.education.index');
 });
 
-// ── Default /dashboard redirect ───────────────────────────────────────────────
+// â”€â”€ Default /dashboard redirect â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 Route::get('/dashboard', function () {
     $user = auth()->user();
     
@@ -152,5 +168,5 @@ Route::get('/dashboard', function () {
     };
 })->middleware(['auth'])->name('dashboard');
 
-// ── Auth routes ──────────────────────────────────────────────────────────────
+// â”€â”€ Auth routes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 require __DIR__.'/auth.php';
