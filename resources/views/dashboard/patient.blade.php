@@ -7,6 +7,35 @@
     $patientProfileExists = Auth::user()->patientProfile()->exists();
 @endphp
 
+@push('styles')
+<style>
+    .patient-actions-panel {
+        border-radius: 1.5rem;
+    }
+
+    .patient-actions-list {
+        align-items: flex-start;
+    }
+
+    .patient-action-btn {
+        min-width: min(100%, 18.5rem);
+        justify-content: flex-start;
+        padding-left: 1.45rem;
+        padding-right: 1.45rem;
+        text-align: left;
+    }
+
+    @media (max-width: 767.98px) {
+        .patient-action-btn {
+            width: 100%;
+            min-width: 0;
+            justify-content: center;
+            text-align: center;
+        }
+    }
+</style>
+@endpush
+
 <div class="container-fluid px-4 py-3">
     <div class="hero-panel p-4 mb-4">
         <h1 class="h4 h-md-3 mb-2">Welcome back, {{ Auth::user()->name }}!</h1>
@@ -64,24 +93,24 @@
     <!-- Actions & Activity -->
     <div class="row mt-4">
         <div class="col-12 col-lg-6 mb-4 mb-lg-0">
-            <div class="card card-custom p-4 h-100">
+            <div class="card card-custom section-panel patient-actions-panel p-4 h-100">
                 <h5 class="mb-3 d-flex align-items-center">
                     <i class="fas fa-bolt text-primary me-2"></i> Quick Actions
                 </h5>
-                <div class="d-grid gap-2 d-md-flex flex-wrap align-items-center">
-                    <a href="{{ route('patient.appointments.create') }}" class="btn btn-primary btn-lg rounded-pill w-100 w-md-auto mb-2 me-md-3">
+                <div class="d-grid gap-3 patient-actions-list">
+                    <a href="{{ route('patient.appointments.create') }}" class="btn btn-primary btn-lg rounded-pill patient-action-btn">
                         <i class="fas fa-calendar-plus me-2"></i>Book Appointment
                     </a>
                     @if(!$patientProfileExists)
-                        <a href="{{ route('patient.profile.create') }}" class="btn btn-outline-primary btn-lg rounded-pill w-100 w-md-auto mb-2 me-md-3">
+                        <a href="{{ route('patient.profile.create') }}" class="btn btn-outline-primary btn-lg rounded-pill patient-action-btn">
                             <i class="fas fa-edit me-2"></i>Complete Profile
                         </a>
                     @else
-                        <button class="btn btn-outline-primary btn-lg rounded-pill w-100 w-md-auto mb-2 me-md-3" disabled>
+                        <button class="btn btn-outline-primary btn-lg rounded-pill patient-action-btn" disabled>
                             <i class="fas fa-edit me-2"></i>Profile Complete
                         </button>
                     @endif
-                    <a href="{{ route('patient.medical-records.index') }}" class="btn btn-outline-primary btn-lg rounded-pill w-100 w-md-auto mb-2">
+                    <a href="{{ route('patient.medical-records.index') }}" class="btn btn-outline-primary btn-lg rounded-pill patient-action-btn">
                         <i class="fas fa-file-medical me-2"></i>View Records
                     </a>
                 </div>

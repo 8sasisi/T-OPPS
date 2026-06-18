@@ -36,6 +36,7 @@
             font-family: 'Inter', sans-serif;
             background-color: #eef4f0;
             color: #1a2e28;
+            overflow-x: hidden;
         }
 
         .navbar-custom {
@@ -102,6 +103,7 @@
         .sidebar {
             position: fixed;
             top: 65px;
+            left: 0;
             width: 240px;
             min-height: calc(100vh - 65px);
             background: linear-gradient(135deg, #015c46, #023e30);
@@ -123,7 +125,8 @@
             color: #ffffff;
         }
 
-        .sidebar .nav-link.active {
+        .sidebar .nav-link.active,
+        .sidebar-nav-toggle.active {
             background: rgba(255, 255, 255, 0.14);
             color: #ffffff;
             box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
@@ -133,90 +136,150 @@
             color: rgba(255, 255, 255, 0.9);
         }
 
+        .sidebar-role-header {
+            padding: 0 0.95rem 1.1rem;
+            color: #ffffff;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .sidebar-role-header i {
+            color: #ffffff;
+            width: 1.35rem;
+            text-align: center;
+        }
+
+        .sidebar-nav-toggle {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            padding: 0.85rem 1rem;
+            border: 0;
+            border-radius: 0.95rem;
+            background: transparent;
+            text-align: left;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .sidebar-nav-toggle:hover,
+        .sidebar-nav-toggle:focus {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            outline: none;
+        }
+
+        .sidebar-nav-toggle span {
+            display: inline-flex;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .sidebar-nav-toggle i:first-child {
+            margin-right: 0.25rem;
+        }
+
+        .sidebar-submenu-icon {
+            font-size: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+
+        .sidebar-nav-toggle[aria-expanded="true"] .sidebar-submenu-icon {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-submenu {
+            display: grid;
+            gap: 0.25rem;
+            padding: 0.35rem 0.4rem 0.55rem 2.35rem;
+        }
+
+        .sidebar-submenu-link {
+            display: block;
+            color: rgba(255, 255, 255, 0.82);
+            border-radius: 0.65rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.45rem 0.65rem;
+            text-decoration: none;
+        }
+
+        .sidebar-submenu-link:hover,
+        .sidebar-submenu-link:focus,
+        .sidebar-submenu-link.active {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .sidebar-role-name {
+            overflow-wrap: anywhere;
+        }
+
         .main-content {
             padding: 1.5rem 1.5rem 2rem;
             box-sizing: border-box;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: calc(100vh - 65px);
+            min-width: 0;
+            max-width: 100%;
+            flex: 1 1 auto;
         }
 
         @media (min-width: 992px) {
             .main-content {
                 margin-left: 240px;
                 width: calc(100% - 240px);
+                max-width: calc(100% - 240px);
             }
         }
 
-        @media (max-width: 992px) {
-            .sidebar {
-                position: fixed !important;
-                left: -100% !important;
-                top: 65px !important;
-                transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-                z-index: 1050 !important;
-                width: 280px !important;
-                max-width: 90vw !important;
-                height: calc(100vh - 65px) !important;
-                overflow-y: auto !important;
-                background: linear-gradient(135deg, #015c46, #023e30) !important;
-                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1) !important;
-                border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
-            }
-
-            .sidebar.show {
-                left: 0 !important;
-            }
-
-            .main-content {
-                body {
-                    overflow-x: hidden;
-                }
-                margin-left: 0 !important;
-                width: 100% !important;
+        @media (min-width: 768px) {
+            .w-md-auto {
+                width: auto !important;
             }
         }
-                    overflow-x: hidden;
-                    -webkit-font-smoothing: antialiased;
-                    -moz-osx-font-smoothing: grayscale;
-                    min-height: calc(100vh - 65px);
-                }
+
+        /* Overflow guard utilities: apply these globally to reduce accidental horizontal overflow */
+        .u-no-overflow {
+            overflow-x: hidden !important;
+            max-width: 100% !important;
+        }
+
+        .card,
         .card-custom {
-            background: #ffffff;
-            border: 1px solid #e2ede7;
-            border-radius: 1.5rem;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
-            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+            word-break: break-word;
+            hyphens: auto;
         }
 
-        .card-custom:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 25px 35px -12px rgba(1, 106, 78, 0.2);
-            /* Overflow guard utilities: apply these globally to reduce accidental horizontal overflow */
-            .u-no-overflow {
-                overflow-x: hidden !important;
-                max-width: 100% !important;
-            }
+        .main-content .row {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
 
-            .card, .card-custom {
-                overflow: hidden;
-                word-break: break-word;
-                hyphens: auto;
-            }
+        .app-shell,
+        .main-content > .container-fluid,
+        .main-content > .topps-page {
+            max-width: 100%;
+            min-width: 0;
+        }
 
-            .main-content .row {
-                max-width: 100%;
-                overflow-x: hidden;
-            }
+        .card img,
+        .card-custom img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
 
-            .card img, .card-custom img {
-                max-width: 100%;
-                height: auto;
-                display: block;
-            }
-
-            .u-truncate {
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
+        .u-truncate {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .hero-panel {
@@ -469,7 +532,8 @@
                 margin-top: 0.5rem;
                 box-shadow: 0 4px 12px rgba(0,0,0,0.1);
             }
-            .sidebar .nav-link {
+            .sidebar .nav-link,
+            .sidebar-nav-toggle {
                 padding: 0.7rem 1rem;
                 font-size: 0.9rem;
             }
@@ -515,11 +579,40 @@
         }
 
         @media (max-width: 768px) {
-            .d-grid.gap-2.d-md-flex .btn, .d-grid .btn { width: 100% !important; }
-            .hero-panel { padding: 1rem; }
-            .table-custom thead { display: none; }
-            .table-custom tbody tr { display: block; border-bottom: 1px solid #e2ede7; padding: 0.75rem 0; }
-            .table-custom tbody td { display: flex; justify-content: space-between; padding: 0.25rem 0; }
+            .d-grid.gap-2.d-md-flex .btn, 
+            .d-grid .btn { 
+                width: 100% !important; 
+            }
+
+            .card-custom {
+                background: #ffffff;
+                border: 1px solid #e2ede7;
+                border-radius: 1.5rem;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+                transition: transform 0.2s, box-shadow 0.2s;
+                padding: 1rem;
+            }
+
+            .card-custom:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 25px 35px -12px rgba(1, 106, 78, 0.2);
+            }
+
+            .table-custom thead { 
+                display: none; 
+            }
+
+            .table-custom tbody tr { 
+                display: block; 
+                border-bottom: 1px solid #e2ede7; 
+                padding: 0.75rem 0; 
+            }
+
+            .table-custom tbody td { 
+                display: flex; 
+                justify-content: space-between; 
+                padding: 0.25rem 0; 
+            }
         }
 
         @media (max-width: 576px) {
@@ -536,6 +629,20 @@
     @php
         $authUser = auth()->user();
         $role = $authUser?->role;
+        $roleLabel = match ($role) {
+            'admin' => 'Admin',
+            'receptionist' => 'Receptionist',
+            'staff' => 'Staff',
+            'patient' => 'Patient',
+            default => 'Dashboard',
+        };
+
+        $roleIcon = match ($role) {
+            'admin' => 'fa-user-shield',
+            'receptionist', 'staff' => 'fa-user-nurse',
+            'patient' => 'fa-hospital-user',
+            default => 'fa-gauge-high',
+        };
     @endphp
 
     <!-- Navbar -->
@@ -576,13 +683,20 @@
         </div>
     </nav>
 
-    <div class="container-fluid">
-        <div class="row">
+    <div class="container-fluid px-0">
+        <div class="row g-0 app-shell">
             <!-- Sidebar -->
-            <nav class="col-md-3 col-lg-2 d-md-block sidebar">
+            <nav class="d-lg-block sidebar">
                 <div class="position-sticky pt-3">
                     <ul class="nav flex-column">
                         @auth
+                            <li class="nav-item sidebar-role-header">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fas {{ $roleIcon }}"></i>
+                                    <span class="sidebar-role-name">{{ $roleLabel }}</span>
+                                </div>
+                            </li>
+
                             @if($role === 'admin')
                                 @include('partials.admin-sidebar')
                             @elseif(in_array($role, ['receptionist', 'staff']))
@@ -597,7 +711,7 @@
             </nav>
 
             <!-- Main Content -->
-            <main class="col-md-9 ms-sm-auto col-lg-10 px-0 main-content">
+            <main class="px-0 main-content">
                 @if(session('success'))
                     <div class="alert alert-success alert-dismissible fade show m-3" role="alert">
                         <i class="fas fa-check-circle me-2"></i> {{ session('success') }}

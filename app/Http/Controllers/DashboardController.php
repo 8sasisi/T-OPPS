@@ -168,7 +168,76 @@ class DashboardController extends Controller
 
     public function receptionistAppointments()
     {
-        return view('receptionist.appointments', ['user' => auth()->user()]);
+        $user = auth()->user();
+
+        $appointments = Appointment::with('user')
+            ->latest('created_at')
+            ->get()
+            ->map(function (Appointment $appointment) {
+                $status = strtolower($appointment->status ?: 'pending');
+
+                return [
+                    'date' => $appointment->preferred_date ?: 'TBA',
+                    'time' => $appointment->preferred_time ?: 'TBA',
+                    'patient' => $appointment->user?->name ?? 'Unknown',
+                    'service' => $appointment->service_type ? ucwords(str_replace(['_', '-'], ' ', $appointment->service_type)) : 'General Service',
+                    'status' => ucfirst(str_replace(['_', '-'], ' ', $status)),
+                    'status_key' => $status,
+                ];
+            });
+
+        $appointmentGroups = [
+            'pending' => [
+                'label' => 'Pending',
+                'description' => 'List for unconfirmed appointments',
+                'appointments' => $appointments
+                    ->whereIn('status_key', ['pending', 'unconfirmed', 'waiting'])
+                    ->values(),
+            ],
+            'accepted' => [
+                'label' => 'Accepted',
+                'description' => 'List for accepted appointments',
+                'appointments' => $appointments
+                    ->whereIn('status_key', ['accepted', 'confirmed'])
+                    ->values(),
+            ],
+            'completed' => [
+                'label' => 'Completed',
+                'description' => 'List for completed appointments',
+                'appointments' => $appointments
+                    ->where('status_key', 'completed')
+                    ->values(),
+            ],
+            'cancelled' => [
+                'label' => 'Cancelled',
+                'description' => 'List for cancelled appointments',
+                'appointments' => $appointments
+                    ->whereIn('status_key', ['cancelled', 'canceled'])
+                    ->values(),
+            ],
+            'all' => [
+                'label' => 'All',
+                'description' => 'Total list of all appointments',
+                'appointments' => $appointments->values(),
+            ],
+        ];
+
+        $selectedAppointmentStatus = request()->query('status', 'all');
+
+        if (! array_key_exists($selectedAppointmentStatus, $appointmentGroups)) {
+            $selectedAppointmentStatus = 'all';
+        }
+
+        $selectedAppointmentGroup = $appointmentGroups[$selectedAppointmentStatus];
+        $selectedAppointments = $selectedAppointmentGroup['appointments'];
+
+        return view('receptionist.appointments', compact(
+            'user',
+            'appointmentGroups',
+            'selectedAppointmentStatus',
+            'selectedAppointmentGroup',
+            'selectedAppointments'
+        ));
     }
 
     public function receptionistQueue()

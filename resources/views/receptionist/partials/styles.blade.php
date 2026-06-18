@@ -19,8 +19,17 @@
 
     body { background: var(--topps-bg); overflow-x: hidden; }
     .sidebar { background: linear-gradient(135deg, var(--topps-dark), var(--topps-darker)) !important; }
-    .sidebar .nav-link.active { background: var(--topps-yellow-strong) !important; color: var(--topps-dark) !important; box-shadow: none !important; }
-    .sidebar .nav-link.active i { color: var(--topps-dark) !important; }
+    .sidebar .nav-link.active,
+    .sidebar-nav-toggle.active,
+    .sidebar-submenu-link.active {
+        background: var(--topps-yellow-strong) !important;
+        color: var(--topps-dark) !important;
+        box-shadow: none !important;
+    }
+    .sidebar .nav-link.active i,
+    .sidebar-nav-toggle.active i {
+        color: var(--topps-dark) !important;
+    }
     .topps-page {
         color: var(--topps-text);
         max-width: 100%;
@@ -34,21 +43,10 @@
     }
     .topps-topbar {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        gap: 1rem;
+        grid-template-columns: minmax(0, 1fr);
         align-items: center;
         padding: .9rem 1rem;
         margin-bottom: 1rem;
-    }
-    .topps-menu-btn {
-        width: 42px;
-        height: 42px;
-        display: inline-grid;
-        place-items: center;
-        border: 1px solid var(--topps-border);
-        border-radius: 8px;
-        background: var(--topps-card);
-        color: var(--topps-primary);
     }
     .topps-topbar-title {
         min-width: 0;
@@ -127,6 +125,13 @@
     .topps-table .topps-action-cell .topps-btn {
         min-width: 82px;
     }
+    .topps-empty-state {
+        border: 1px dashed var(--topps-border);
+        border-radius: 8px;
+        color: var(--topps-muted);
+        padding: 1rem;
+        text-align: center;
+    }
     .topps-capacity-track { height: .75rem; overflow: hidden; border-radius: 8px; background: var(--topps-border); }
     .topps-capacity-fill { display: block; width: 75%; height: 100%; background: var(--topps-primary); }
     @media (max-width: 1199.98px) {
@@ -134,7 +139,6 @@
     }
     @media (max-width: 991.98px) {
         .topps-grid { grid-template-columns: 1fr; }
-        .topps-topbar-title { text-align: left; }
     }
     @media (max-width: 767.98px) {
         .topps-topbar, .topps-filter-row, .topps-summary-grid { grid-template-columns: 1fr; }
